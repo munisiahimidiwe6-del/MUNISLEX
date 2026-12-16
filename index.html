@@ -19,7 +19,7 @@ body.sidebar-open .sidebar{transform:translateX(0)}body.sidebar-open .sidebar-ba
 .sidebar-links{display:grid;gap:0}.sidebar-links a{display:flex;align-items:center;gap:14px;padding:15px 2px;border-bottom:1px solid #ffffff35;font-size:clamp(18px,4vw,24px);font-weight:400;letter-spacing:1px;text-transform:uppercase;color:#514631;transition:color .2s,padding .2s}
 .sidebar-links a:hover,.sidebar-links a.apply-link{background:transparent;color:#211d18;padding-left:10px}
 .sidebar-links .side-icon{display:none}
-.sidebar-foot{margin-top:auto;padding:22px 0 0;border-top:1px solid #ffffff45;color:#514631;font-size:12px;line-height:1.7}
+.sidebar-enquiry{display:grid;gap:13px;margin:0 0 25px}.sidebar-enquiry label{display:block;font-size:12px;font-weight:700;color:#514631}.sidebar-enquiry input,.sidebar-enquiry textarea{display:block;width:100%;margin-top:6px;padding:12px;border:1px solid #ffffff80;border-radius:7px;background:#fffdf8;color:#28231d;font:13px 'DM Sans',sans-serif;resize:vertical}.sidebar-enquiry button{border:0;border-radius:8px;padding:14px;background:#633126;color:white;font:700 12px 'DM Sans',sans-serif;cursor:pointer}.sidebar-foot{margin-top:auto;padding:22px 0 0;border-top:1px solid #ffffff45;color:#514631;font-size:12px;line-height:1.7}
 .location-strip{padding:48px 9%;background:#fffaf6;display:flex;align-items:center;justify-content:space-between;gap:20px}
 .location-strip h2{font-size:27px;margin:8px 0}.location-strip p{font-size:13px;color:#777;margin:0}
 @media(max-width:760px){.nav{gap:12px}.nav .brand{font-size:13px}.menu-toggle{font-size:31px}.location-strip{padding:38px 6%;display:block}.location-strip .outlinebtn{display:inline-block;margin-top:18px}}
@@ -36,6 +36,15 @@ body.sidebar-open .sidebar{transform:translateX(0)}body.sidebar-open .sidebar-ba
     <a href="#contact"><span class="side-icon">✉</span>Contact</a>
     <a class="apply-link" href="#contact"><span class="side-icon">↗</span>Apply</a>
   </nav>
+
+  <p class="sidebar-label">YOUR ENQUIRY</p>
+  <form class="sidebar-enquiry" id="sidebarEnquiry">
+    <label>Your name<input name="name" required placeholder="Enter your full name"></label>
+    <label>Phone number<input name="phone" type="tel" required placeholder="+255..."></label>
+    <label>Location<input name="location" required placeholder="Where would you like to stay?"></label>
+    <label>Tell us what you're looking for<textarea name="looking" rows="3" required placeholder="Describe the apartment or room you need"></textarea></label>
+    <button type="submit">Send enquiry ↗</button>
+  </form>
   <div class="sidebar-foot">Find a comfortable place to call home.<br>© MUNIS APARTMENT</div>
 </aside>
 <section class="hero" id="top"><div><p class="eyebrow">MUNIS APARTMENT · LIVE BETTER</p><h1>Where Your <span class="dream">Dream Home</span> Becomes Reality.</h1><p>Find the right place to call home with thoughtfully selected apartments and a simple, welcoming experience.</p><div class="hero-actions"><a class="darkbtn" href="#gallery">Get Started ↗</a><a class="outlinebtn" href="#about">Learn More</a></div></div><img class="hero-photo" src="https://images.unsplash.com/photo-1600607687939-ce8a6c25118c?auto=format&fit=crop&w=1800&q=90" alt="Real photograph of a bright modern apartment interior, featuring spacious living room and natural light"><form class="searchbar" id="propertySearch"><div class="searchfield"><label>LOCATION</label><select id="searchLocation"><option value="all">Any location</option><option>Dar es Salaam</option></select></div><div class="searchfield"><label>TYPE</label><select id="searchType"><option value="all">Apartment</option></select></div><div class="searchfield"><label>BUDGET</label><select id="searchBudget"><option value="all">Any budget</option><option value="ask">Price on request</option></select></div><button class="searchbtn" type="submit" aria-label="Search apartments">⌕</button></form></section>
@@ -58,6 +67,7 @@ const menuToggle=document.getElementById('menuToggle'),sidebarClose=document.get
 function setSidebar(open){document.body.classList.toggle('sidebar-open',open);menuToggle.setAttribute('aria-expanded',String(open));sidebar.setAttribute('aria-hidden',String(!open));}
 menuToggle.addEventListener('click',()=>setSidebar(true));sidebarClose.addEventListener('click',()=>setSidebar(false));sidebarBackdrop.addEventListener('click',()=>setSidebar(false));
 document.querySelectorAll('.sidebar-links a').forEach(link=>link.addEventListener('click',()=>setSidebar(false)));
+document.getElementById('sidebarEnquiry').addEventListener('submit',e=>{e.preventDefault();const d=new FormData(e.target);if(WA.includes('X')){alert('Your enquiry form is ready. The apartment WhatsApp number must be configured before messages can be sent.');return}const msg='Hello MUNIS APARTMENT. Name: '+d.get('name')+'; Phone: '+d.get('phone')+'; Location: '+d.get('location')+'; Looking for: '+d.get('looking');window.open('https://wa.me/'+WA+'?text='+encodeURIComponent(msg),'_blank','noopener')});
 document.addEventListener('keydown',e=>{if(e.key==='Escape')setSidebar(false)});
 document.getElementById('propertySearch').addEventListener('submit',e=>{e.preventDefault();const f=document.getElementById('searchType').value;document.querySelectorAll('.card').forEach(c=>c.hidden=!(f==='all'||c.dataset.type===f));document.querySelectorAll('[data-filter]').forEach(x=>x.classList.toggle('active',x.dataset.filter===f));document.getElementById('gallery').scrollIntoView({behavior:'smooth'});});\n
 
