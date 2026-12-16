@@ -39,10 +39,10 @@ body.sidebar-open .sidebar{transform:translateX(0)}body.sidebar-open .sidebar-ba
 
   <p class="sidebar-label">YOUR ENQUIRY</p>
   <form class="sidebar-enquiry" id="sidebarEnquiry">
-    <label>Your name<input name="name" required placeholder="Enter your full name"></label>
+    <label>Full name<input name="name" required placeholder="Enter your full name"></label>
     <label>Phone number<input name="phone" type="tel" required placeholder="+255..."></label>
-    <label>Location<input name="location" required placeholder="Where would you like to stay?"></label>
-    <label>Tell us what you're looking for<textarea name="looking" rows="3" required placeholder="Describe the apartment or room you need"></textarea></label>
+    <label>Apartment<select name="apartment" required><option value="Munis Apartment">Munis Apartment</option></select></label>
+    <label>Message<textarea name="message" rows="3" required placeholder="Write your message"></textarea></label>
     <button type="submit">Send enquiry ↗</button>
   </form>
   <div class="sidebar-foot">Find a comfortable place to call home.<br>© MUNIS APARTMENT</div>
@@ -67,7 +67,7 @@ const menuToggle=document.getElementById('menuToggle'),sidebarClose=document.get
 function setSidebar(open){document.body.classList.toggle('sidebar-open',open);menuToggle.setAttribute('aria-expanded',String(open));sidebar.setAttribute('aria-hidden',String(!open));}
 menuToggle.addEventListener('click',()=>setSidebar(true));sidebarClose.addEventListener('click',()=>setSidebar(false));sidebarBackdrop.addEventListener('click',()=>setSidebar(false));
 document.querySelectorAll('.sidebar-links a').forEach(link=>link.addEventListener('click',()=>setSidebar(false)));
-document.getElementById('sidebarEnquiry').addEventListener('submit',e=>{e.preventDefault();const d=new FormData(e.target);if(WA.includes('X')){alert('Your enquiry form is ready. The apartment WhatsApp number must be configured before messages can be sent.');return}const msg='Hello MUNIS APARTMENT. Name: '+d.get('name')+'; Phone: '+d.get('phone')+'; Location: '+d.get('location')+'; Looking for: '+d.get('looking');window.open('https://wa.me/'+WA+'?text='+encodeURIComponent(msg),'_blank','noopener')});
+document.getElementById('sidebarEnquiry').addEventListener('submit',e=>{e.preventDefault();const d=new FormData(e.target);if(WA.includes('X')){alert('Your enquiry form is ready. The apartment WhatsApp number must be configured before messages can be sent.');return}const msg='Hello MUNIS APARTMENT. Full name: '+d.get('name')+'; Phone number: '+d.get('phone')+'; Apartment: '+d.get('apartment')+'; Message: '+d.get('message');window.open('https://wa.me/'+WA+'?text='+encodeURIComponent(msg),'_blank','noopener')});
 document.addEventListener('keydown',e=>{if(e.key==='Escape')setSidebar(false)});
 document.getElementById('propertySearch').addEventListener('submit',e=>{e.preventDefault();const f=document.getElementById('searchType').value;document.querySelectorAll('.card').forEach(c=>c.hidden=!(f==='all'||c.dataset.type===f));document.querySelectorAll('[data-filter]').forEach(x=>x.classList.toggle('active',x.dataset.filter===f));document.getElementById('gallery').scrollIntoView({behavior:'smooth'});});\n
 
