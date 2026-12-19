@@ -13,7 +13,19 @@ const APARTMENT_SETTINGS = {
   advanceMonths: "XXX",
   email: "", // Add the client's email address here
   googleMapsUrl: "https://www.google.com/maps/search/?api=1&query=Mikocheni%2C%20Dar%20es%20Salaam",
-  googleMapsEmbedUrl: "https://maps.google.com/maps?q=Mikocheni%2C%20Dar%20es%20Salaam&t=&z=14&ie=UTF8&iwloc=&output=embed"
+  googleMapsEmbedUrl: "https://maps.google.com/maps?q=Mikocheni%2C%20Dar%20es%20Salaam&t=&z=14&ie=UTF8&iwloc=&output=embed",
+  rooms: [
+    { type: "Studio", size: "30 m²", price: "350,000", furnished: "Furnished", status: "Available" },
+    { type: "1 Bedroom", size: "45 m²", price: "500,000", furnished: "Unfurnished", status: "Available" },
+    { type: "2 Bedroom", size: "70 m²", price: "750,000", furnished: "Furnished", status: "Taken" }
+  ],
+  houseRules: {
+    deposit: "One month’s rent",
+    minimumStay: "6 months",
+    visitors: "Visitors welcome until 10:00 PM",
+    pets: "Pets are not allowed",
+    checkIn: "From 2:00 PM"
+  }
 };
 </script>
 <style>
@@ -40,7 +52,7 @@ body.sidebar-open .sidebar{transform:translateX(0)}body.sidebar-open .sidebar-ba
 .location-strip h2{font-size:27px;margin:8px 0}.location-strip p{font-size:13px;color:#777;margin:0}
 @media(max-width:760px){.nav{gap:12px}.nav .brand{font-size:13px}.menu-toggle{font-size:31px}.location-strip{padding:38px 6%;display:block}.location-strip .outlinebtn{display:inline-block;margin-top:18px}}
 
-.pricing-strip{padding:25px 9%;display:flex;align-items:center;justify-content:center;gap:14px;flex-wrap:wrap;background:#fffaf6;border-bottom:1px solid #f0e8e0;text-align:center}.pricing-strip strong{font-size:clamp(16px,2.5vw,22px);color:var(--orange)}.pricing-strip span{font-size:13px;color:#5f5a55}.pricing-strip .terms{padding-left:14px;border-left:1px solid #e6d9ce}@media(max-width:600px){.pricing-strip{gap:8px}.pricing-strip .terms{padding-left:0;border-left:0;width:100%}}
+.room-card{border:1px solid #eee6df;border-radius:15px;padding:25px;background:#fff;box-shadow:0 10px 30px #30251b0a;display:flex;flex-direction:column;gap:12px}.room-card h3{font-size:22px;margin:0}.room-card .room-size{color:#777;font-size:13px}.room-price{font-size:23px;font-weight:800;color:var(--orange)}.room-details{display:grid;gap:9px;padding:13px 0;border-top:1px solid #f0eeeb;border-bottom:1px solid #f0eeeb;font-size:13px;color:#555}.room-status{align-self:flex-start;border-radius:30px;padding:6px 12px;font-size:11px;font-weight:800;background:#e8f7ed;color:#23834a}.room-status.taken{background:#fff0ed;color:#c34e38}.room-card .enquire-btn{display:block;margin-top:auto;text-align:center;padding:13px 18px;border-radius:8px;background:var(--orange);color:#fff;font-size:12px;font-weight:800}.rules-grid{display:grid;grid-template-columns:repeat(5,1fr);gap:14px}.rule-item{background:#fffaf6;border:1px solid #f0e8e0;border-radius:12px;padding:18px}.rule-item strong{display:block;font-size:12px;color:var(--orange);margin-bottom:9px}.rule-item span{font-size:13px;line-height:1.6;color:#555}.pricing-strip{padding:25px 9%;display:flex;align-items:center;justify-content:center;gap:14px;flex-wrap:wrap;background:#fffaf6;border-bottom:1px solid #f0e8e0;text-align:center}.pricing-strip strong{font-size:clamp(16px,2.5vw,22px);color:var(--orange)}.pricing-strip span{font-size:13px;color:#5f5a55}.pricing-strip .terms{padding-left:14px;border-left:1px solid #e6d9ce}@media(max-width:760px){.rules-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}@media(max-width:420px){.rules-grid{grid-template-columns:1fr}}@media(max-width:600px){.pricing-strip{gap:8px}.pricing-strip .terms{padding-left:0;border-left:0;width:100%}}
 </style></head><body>
 <header class="nav"><a class="brand" href="#top">MUNIS APARTMENT</a><button class="menu-toggle" id="menuToggle" type="button" aria-label="Open navigation menu" aria-expanded="false" title="Open menu">☰</button></header>
 <div class="sidebar-backdrop" id="sidebarBackdrop"></div>
@@ -50,6 +62,8 @@ body.sidebar-open .sidebar{transform:translateX(0)}body.sidebar-open .sidebar-ba
   <nav class="sidebar-links">
     <a href="#top"><span class="side-icon">⌂</span>Home page</a>
     <a href="#location"><span class="side-icon">⌖</span>Location</a>
+    <a href="#rooms"><span class="side-icon">▦</span>Rooms & Prices</a>
+    <a href="#house-rules"><span class="side-icon">✓</span>House Rules</a>
     <a href="#gallery"><span class="side-icon">▧</span>Gallery</a>
     <a href="#contact"><span class="side-icon">✉</span>Contact</a>
     <a class="apply-link" href="#contact"><span class="side-icon">↗</span>Apply</a>
@@ -70,6 +84,8 @@ body.sidebar-open .sidebar{transform:translateX(0)}body.sidebar-open .sidebar-ba
 <section class="amenities" aria-label="Apartment facilities and availability"><div class="amenity"><span class="amenity-icon" aria-hidden="true">⌂</span><div><strong class="availability">20 Rooms Available</strong><small>Comfortable accommodation</small></div></div><div class="amenity"><span class="amenity-icon" aria-hidden="true">⌁</span><div><strong>Free Wi-Fi</strong><small>Stay connected</small></div></div><div class="amenity"><span class="amenity-icon" aria-hidden="true">▣</span><div><strong>Parking Area</strong><small>Convenient guest parking</small></div></div><div class="amenity"><span class="amenity-icon" aria-hidden="true">◈</span><div><strong>24/7 Full Security</strong><small>Security around the clock</small></div></div></section>
 <section class="pricing-strip" aria-label="Apartment pricing and payment terms"><strong id="monthlyPrice">From TSh XXX,XXX per month</strong><span class="terms" id="paymentTerms">Pay XXX months in advance</span></section>
 <section class="section intro" id="about"><div><p class="eyebrow">WELCOME TO MUNIS</p><h2>More than four walls.<br><em>Your own comfort.</em></h2></div><p>Discover inviting spaces that bring together comfort, convenience and everyday style. Browse our featured homes and contact us for details and viewing enquiries.</p></section>
+<section class="section" id="rooms"><div class="heading"><div><p class="eyebrow">FIND YOUR SPACE</p><h2>Rooms & <em>Prices.</em></h2></div><p>Choose the room that fits your needs.</p></div><div class="cards" id="roomCards"></div></section>
+<section class="section" id="house-rules" style="background:#fffaf6"><div class="heading"><div><p class="eyebrow">A COMFORTABLE STAY</p><h2>House <em>Rules.</em></h2></div><p>Simple guidelines for all residents.</p></div><div class="rules-grid" id="houseRulesGrid"></div></section>
 <section class="section" id="location" style="padding-bottom:35px"><div class="location-strip" style="padding:0;background:transparent"><div><p class="eyebrow">FIND US</p><h2>Our Location</h2><p id="propertyAddress">Mikocheni, Dar es Salaam</p></div><a class="outlinebtn" id="directionsButton" href="https://www.google.com/maps/search/?api=1&amp;query=Mikocheni%2C%20Dar%20es%20Salaam" target="_blank" rel="noopener">Get directions ↗</a></div><div style="margin-top:25px;border-radius:14px;overflow:hidden;border:1px solid #eee;height:350px"><iframe id="googleMap" title="Map showing Mikocheni, Dar es Salaam" src="https://maps.google.com/maps?q=Mikocheni%2C%20Dar%20es%20Salaam&amp;t=&amp;z=14&amp;ie=UTF8&amp;iwloc=&amp;output=embed" width="100%" height="100%" style="border:0" loading="lazy" referrerpolicy="no-referrer-when-downgrade" allowfullscreen></iframe></div></section>
 <section class="section" id="gallery"><div class="heading"><div><p class="eyebrow">MUNIS APARTMENT</p><h2>Explore our <em>gallery.</em></h2></div><p>Real spaces. A welcoming place to stay.</p></div><div class="cards">
 <article class="card"><img src="https://images.unsplash.com/photo-1600607687939-ce8a6c25118c?auto=format&fit=crop&w=900&q=85" alt="Modern apartment living space"><div class="meta">MUNIS APARTMENT</div><h3>Comfortable Living Spaces</h3><p>Bright, clean and thoughtfully furnished interiors.</p><a href="#contact">Enquire about availability ↗</a></article>
@@ -94,6 +110,10 @@ document.getElementById('googleMap').title='Map showing '+APARTMENT_SETTINGS.add
 document.querySelectorAll('a[href^="tel:"]').forEach(a=>a.href='tel:'+APARTMENT_SETTINGS.phone);
 const footerEmail=document.getElementById('footerEmail');if(APARTMENT_SETTINGS.email){footerEmail.textContent=APARTMENT_SETTINGS.email;footerEmail.style.display='inline';}else{footerEmail.style.display='none';}
 document.getElementById('year').textContent=new Date().getFullYear();
+const roomCards=document.getElementById('roomCards');
+roomCards.innerHTML=APARTMENT_SETTINGS.rooms.map(room=>{const status=room.status.toLowerCase()==='taken'?'taken':'available';const msg='Hello '+APARTMENT_SETTINGS.name+'. I would like to enquire about the '+room.type+' room. Size: '+room.size+'. Price: TSh '+room.price+' per month.';return '<article class="room-card"><span class="room-status '+status+'">'+room.status+'</span><h3>'+room.type+'</h3><div class="room-size">'+room.size+'</div><div class="room-price">TSh '+room.price+' <small style="font-size:11px;color:#777;font-weight:500">/ month</small></div><div class="room-details"><span>Furnishing: <strong>'+room.furnished+'</strong></span><span>Size: <strong>'+room.size+'</strong></span></div><a class="enquire-btn" href="https://wa.me/'+WA+'?text='+encodeURIComponent(msg)+'" target="_blank" rel="noopener">Enquire on WhatsApp ↗</a></article>';}).join('');
+const ruleLabels=[['Deposit',APARTMENT_SETTINGS.houseRules.deposit],['Minimum stay',APARTMENT_SETTINGS.houseRules.minimumStay],['Visitors',APARTMENT_SETTINGS.houseRules.visitors],['Pets',APARTMENT_SETTINGS.houseRules.pets],['Check-in time',APARTMENT_SETTINGS.houseRules.checkIn]];
+document.getElementById('houseRulesGrid').innerHTML=ruleLabels.map(([label,value])=>'<div class="rule-item"><strong>'+label+'</strong><span>'+value+'</span></div>').join('');
 const menuToggle=document.getElementById('menuToggle'),sidebarClose=document.getElementById('sidebarClose'),sidebarBackdrop=document.getElementById('sidebarBackdrop'),sidebar=document.getElementById('sidebar');
 function setSidebar(open){document.body.classList.toggle('sidebar-open',open);menuToggle.setAttribute('aria-expanded',String(open));sidebar.setAttribute('aria-hidden',String(!open));}
 menuToggle.addEventListener('click',()=>setSidebar(true));sidebarClose.addEventListener('click',()=>setSidebar(false));sidebarBackdrop.addEventListener('click',()=>setSidebar(false));
