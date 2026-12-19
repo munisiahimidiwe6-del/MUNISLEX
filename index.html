@@ -9,7 +9,7 @@
 .menu-toggle{width:52px;height:52px;border:0;background:var(--orange);color:#fff;border-radius:12px;display:grid;place-items:center;font-size:30px;line-height:1;cursor:pointer;margin-left:auto;box-shadow:0 5px 16px #f47b3533}
 .nav{gap:18px}
 .sidebar-backdrop{position:fixed;inset:0;background:#17151b80;z-index:19;opacity:0;visibility:hidden;transition:opacity .3s,visibility .3s}
-.sidebar{position:fixed;z-index:20;right:0;top:0;bottom:0;left:auto;width:min(430px,88vw);padding:0 28px 30px;background:#fff;box-shadow:-18px 0 55px #17151b18;transform:translateX(105%);transition:transform .35s ease;display:flex;flex-direction:column;overflow-y:auto}
+.sidebar{position:fixed;z-index:20;left:0;right:auto;top:0;bottom:0;width:min(430px,88vw);padding:0 28px 30px;background:#fff;box-shadow:18px 0 55px #17151b18;transform:translateX(-105%);transition:transform .35s ease;display:flex;flex-direction:column;overflow-y:auto}
 body.sidebar-open .sidebar{transform:translateX(0)}body.sidebar-open .sidebar-backdrop{opacity:1;visibility:visible}
 .sidebar-head{display:flex;align-items:center;justify-content:space-between;margin:0 -28px;padding:25px 28px;background:#fff;color:var(--ink);border-bottom:1px solid #f0eeeb}
 .sidebar-head .brand{color:var(--ink);font-family:'DM Sans',sans-serif;font-size:20px;letter-spacing:1px}
