@@ -273,6 +273,47 @@ body{min-height:100vh;display:flex;flex-direction:column;margin:0}
  .footer-bottom span,.footer-bottom>a{font-size:clamp(9px,2.65vw,12px)}
 }
 
+
+/* Compact left-edge sidebar: scoped overrides only. */
+.sidebar{
+  left:0;right:auto;
+  width:min(320px,30vw);min-width:230px;max-width:320px;
+  padding:0 16px 20px;
+  transform:translate3d(-105%,0,0);
+  transition:transform .32s cubic-bezier(.22,.61,.36,1);
+  overscroll-behavior:contain;
+}
+body.sidebar-open .sidebar{transform:translate3d(0,0,0)}
+.sidebar-head{margin:0 -16px;padding:17px 16px;gap:10px}
+.sidebar-head .brand{font-size:16px;letter-spacing:.5px;white-space:nowrap}
+.sidebar-head .brand span{font-size:22px;margin-right:5px}
+.sidebar-close{width:38px;height:38px;flex:0 0 38px;font-size:23px}
+.sidebar-links{display:grid;gap:12px;margin:12px 0 18px}
+.sidebar-links a,
+.sidebar-links a:hover,
+.sidebar-links a.apply-link{
+  min-width:0;min-height:0;
+  display:flex;align-items:center;
+  padding:7px 0;
+  border:0;border-bottom:1px solid #e8e8e8;
+  border-radius:0;box-shadow:none;background:transparent;
+  font-size:17px;line-height:1.25;font-weight:500;
+  letter-spacing:.2px;text-transform:none;
+  white-space:nowrap;overflow:visible;
+}
+.sidebar-links a:hover,.sidebar-links a.apply-link{color:var(--orange);padding-left:0}
+.sidebar-actions{margin: auto 0 12px;gap:9px;width:100%;justify-items:stretch}
+.sidebar-book-viewing{width:100%;min-width:0;padding:12px 10px;font-size:13px;white-space:nowrap}
+.sidebar-call-now{display:block;text-align:center;padding:5px 0;font-size:13px}
+.sidebar-foot{margin-top:0;padding-top:11px;font-size:10px}
+@media(max-width:760px){
+  .sidebar{width:clamp(230px,62vw,280px);min-width:230px;max-width:280px;padding:0 16px 18px}
+  .sidebar-head{margin:0 -16px;padding:16px}
+  .sidebar-links{gap:12px;margin:10px 0 16px}
+  .sidebar-links a,.sidebar-links a:hover,.sidebar-links a.apply-link{font-size:17px}
+  .sidebar-actions{margin-top:auto}
+}
+
 </style></head><body>
 <header class="nav"><a class="brand" href="#top">MUNIS APARTMENT</a><button class="menu-toggle" id="menuToggle" type="button" aria-label="Open navigation menu" aria-expanded="false" title="Open menu">☰</button></header>
 <div class="sidebar-backdrop" id="sidebarBackdrop"></div>
