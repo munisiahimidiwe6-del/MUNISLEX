@@ -166,6 +166,17 @@ h1,h2,h3,.brand,.sidebar-head .brand{font-family:'Playfair Display',serif}
 .reveal-on-scroll{opacity:0;transform:translateY(16px);transition:opacity .65s ease,transform .65s ease}.reveal-on-scroll.is-visible{opacity:1;transform:translateY(0)}
 @media(max-width:760px){.hero{min-height:650px;padding:105px 6% 160px}.hero h1{font-size:clamp(42px,11vw,60px)}.section{padding:68px 6%}.searchbar{bottom:16px}.nav{height:72px}}
 @media(prefers-reduced-motion:reduce){.reveal-on-scroll{opacity:1;transform:none;transition:none}*{scroll-behavior:auto!important}}
+
+/* Room card detail: one editable size value and one furnishing label. */
+.room-details{display:flex;align-items:center;gap:12px;flex-wrap:wrap;padding:14px 0}
+.room-details>span{display:inline-flex;align-items:center;gap:7px;color:var(--ink)}
+.room-details svg{width:17px;height:17px;flex:0 0 17px;fill:none;stroke:var(--teal);stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round}
+.room-size-detail strong{font-size:17px;font-weight:800;color:var(--teal);line-height:1.2}
+.room-furnishing-detail{font-size:13px;font-weight:500;color:var(--ink)}
+.floating-whatsapp{width:48px;height:48px;right:16px;bottom:16px;font-size:23px}
+.floating-whatsapp svg{width:24px;height:24px}
+body{padding-bottom:80px}
+.darkbtn,.cta,.contact button,.sidebar-enquiry button,.enquire-btn,.searchbtn,.package-link{color:#0F4C5C!important}
 </style></head><body>
 <header class="nav"><a class="brand" href="#top">MUNIS APARTMENT</a><button class="menu-toggle" id="menuToggle" type="button" aria-label="Open navigation menu" aria-expanded="false" title="Open menu">☰</button></header>
 <div class="sidebar-backdrop" id="sidebarBackdrop"></div>
@@ -276,7 +287,7 @@ if(APARTMENT_SETTINGS.email){footerEmail.textContent='Email: '+APARTMENT_SETTING
 document.getElementById('faqList').innerHTML=APARTMENT_SETTINGS.faqs.map(item=>'<details class="faq-item"><summary>'+item.question+'</summary><div class="faq-answer">'+item.answer+'</div></details>').join('');
 document.getElementById('testimonialCards').innerHTML=APARTMENT_SETTINGS.testimonials.map(item=>'<article class="testimonial-card"><div class="testimonial-stars" aria-label="Five stars">★★★★★</div><blockquote>“'+item.quote+'”</blockquote><strong>'+item.name+'</strong><small>'+item.stay+'</small></article>').join('');
 const roomCards=document.getElementById('roomCards');
-roomCards.innerHTML=APARTMENT_SETTINGS.rooms.map(room=>{const status=room.status.toLowerCase()==='taken'?'taken':'available';const msg='Hello '+APARTMENT_SETTINGS.name+'. I would like to enquire about the '+room.type+' room. Size: '+room.size+'. Price: TSh '+room.price+' per month.';return '<article class="room-card"><span class="room-status '+status+'">'+room.status+'</span><h3>'+room.type+'</h3><div class="room-size">'+room.size+'</div><div class="room-price">TSh '+room.price+' <small style="font-size:11px;color:#777;font-weight:500">/ month</small></div><div class="room-details"><span>Furnishing: <strong>'+room.furnished+'</strong></span><span>Size: <strong>'+room.size+'</strong></span></div><a class="enquire-btn" href="https://wa.me/'+WA+'?text='+encodeURIComponent(msg)+'" target="_blank" rel="noopener">Enquire on WhatsApp ↗</a></article>';}).join('');
+roomCards.innerHTML=APARTMENT_SETTINGS.rooms.map(room=>{const status=room.status.toLowerCase()==='taken'?'taken':'available';const msg='Hello '+APARTMENT_SETTINGS.name+'. I would like to enquire about the '+room.type+' room. Size: '+room.size+'. Price: TSh '+room.price+' per month.';return '<article class="room-card"><span class="room-status '+status+'">'+room.status+'</span><h3>'+room.type+'</h3><div class="room-price">TSh '+room.price+' <small style="font-size:11px;color:#777;font-weight:500">/ month</small></div><div class="room-details"><span class="room-size-detail"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 20 20 4M7 4h13v13M4 7v13h13"/></svg><strong>'+room.size+'</strong></span><span class="room-furnishing-detail"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 13V9a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2v4M3 18v-5h18v5M5 18v2m14-2v2M7 13V9h10v4"/></svg>'+room.furnished+'</span></div><a class="enquire-btn" href="https://wa.me/'+WA+'?text='+encodeURIComponent(msg)+'" target="_blank" rel="noopener">Enquire on WhatsApp ↗</a></article>';}).join('');
 const ruleLabels=[['Deposit',APARTMENT_SETTINGS.houseRules.deposit],['Minimum stay',APARTMENT_SETTINGS.houseRules.minimumStay],['Visitors',APARTMENT_SETTINGS.houseRules.visitors],['Pets',APARTMENT_SETTINGS.houseRules.pets],['Check-in time',APARTMENT_SETTINGS.houseRules.checkIn]];
 document.getElementById('houseRulesGrid').innerHTML=ruleLabels.map(([label,value])=>'<div class="rule-item"><strong>'+label+'</strong><span>'+value+'</span></div>').join('');
 const menuToggle=document.getElementById('menuToggle'),sidebarClose=document.getElementById('sidebarClose'),sidebarBackdrop=document.getElementById('sidebarBackdrop'),sidebar=document.getElementById('sidebar');
