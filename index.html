@@ -236,32 +236,38 @@ body{padding-bottom:80px}
 .gallery-lightbox-close:hover,.gallery-lightbox-arrow:hover{background:var(--gold);color:#153d45}
 @media(max-width:760px){.gallery-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}.gallery-caption{padding:10px;font-size:12px}.gallery-lightbox{padding:58px 12px 30px}.gallery-lightbox figure img{max-height:calc(100vh - 145px)}.gallery-lightbox-arrow{width:40px;height:40px;font-size:30px}.gallery-lightbox-prev{left:8px}.gallery-lightbox-next{right:8px}}
 @media(prefers-reduced-motion:reduce){.gallery-tile img,.gallery-lightbox{transition:none}}
+
+/* Compact sidebar navigation */
+.sidebar{padding:0 28px 18px;overflow-y:auto;overflow-x:hidden}
+.sidebar-head{padding:17px 28px}
+.sidebar-label{display:none}
+.sidebar-links{display:grid;gap:0;margin:12px 0 16px}
+.sidebar-links a,.sidebar-links a:hover,.sidebar-links a.apply-link{display:flex;align-items:center;justify-content:flex-start;gap:0;padding:12px 2px;min-height:46px;border-bottom:1px solid #eee8e2;background:transparent;color:#555;font-size:16px;font-weight:600;letter-spacing:.2px;text-transform:none}
+.sidebar-links a:hover{color:var(--orange);padding-left:8px}
+.sidebar-actions{display:grid;justify-items:center;gap:9px;margin:2px 0 14px}
+.sidebar-book-viewing{display:flex;align-items:center;justify-content:center;gap:8px;width:100%;padding:14px 18px;border-radius:9px;background:var(--gold);color:#153d45;font-size:14px;font-weight:800;text-align:center}
+.sidebar-book-viewing:hover{filter:brightness(.96)}
+.sidebar-call-now{font-size:12px;font-weight:600;color:#60636a;text-decoration:underline;text-underline-offset:3px}
+.sidebar-foot{margin-top:auto;padding:13px 0 0;border-top:1px solid #eee8e2;color:#777;font-size:11px;line-height:1.55}
+@media(max-height:700px){.sidebar-head{padding-top:12px;padding-bottom:12px}.sidebar-links{margin:6px 0 10px}.sidebar-links a,.sidebar-links a:hover{min-height:40px;padding-top:8px;padding-bottom:8px;font-size:15px}.sidebar-actions{gap:6px;margin-bottom:8px}.sidebar-book-viewing{padding:11px 16px}.sidebar-foot{padding-top:9px;font-size:10px}}
 </style></head><body>
 <header class="nav"><a class="brand" href="#top">MUNIS APARTMENT</a><button class="menu-toggle" id="menuToggle" type="button" aria-label="Open navigation menu" aria-expanded="false" title="Open menu">☰</button></header>
 <div class="sidebar-backdrop" id="sidebarBackdrop"></div>
 <aside class="sidebar" id="sidebar" aria-label="Main navigation" aria-hidden="true">
   <div class="sidebar-head"><a class="brand" href="#top">MUNIS APARTMENT</a><button class="sidebar-close" id="sidebarClose" type="button" aria-label="Close navigation menu">×</button></div>
-  <p class="sidebar-label">MAIN MENU</p>
-  <nav class="sidebar-links">
-    <a href="#top"><span class="side-icon">⌂</span>Home page</a>
-    <a href="#location"><span class="side-icon">⌖</span>Location</a>
-    <a href="#rooms"><span class="side-icon">▦</span>Rooms & Prices</a>
-    <a href="#faq"><span class="side-icon">?</span>FAQ</a>
-    <a href="#house-rules"><span class="side-icon">✓</span>House Rules</a>
-    <a href="#gallery"><span class="side-icon">▧</span>Gallery</a>
-    <a href="#contact"><span class="side-icon">✉</span>Contact</a>
-    <a class="apply-link" href="#contact"><span class="side-icon">↗</span>Apply</a>
+  <nav class="sidebar-links" aria-label="Page sections">
+    <a href="#top">Home</a>
+    <a href="#rooms">Rooms</a>
+    <a href="#house-rules">House Rules</a>
+    <a href="#gallery">Gallery</a>
+    <a href="#location">Location</a>
+    <a href="#faq">FAQ</a>
+    <a href="#contact">Contact</a>
   </nav>
-
-  <p class="sidebar-label">YOUR ENQUIRY</p>
-  <form class="sidebar-enquiry" id="sidebarEnquiry">
-    <label>Full name<input name="name" required placeholder="Enter your full name"></label>
-    <label>Phone number<input name="phone" type="tel" required placeholder="+255..."></label>
-    <label>Apartment<select name="apartment" required><option value="Munis Apartment">Munis Apartment</option></select></label>
-    <label>Message<textarea name="message" rows="3" required placeholder="Write your message"></textarea></label>
-    <button type="submit">Send enquiry ↗</button>
-    <a class="cta" href="tel:+255752740781" style="display:block;text-align:center">Call now ☎</a>
-  </form>
+  <div class="sidebar-actions">
+    <a class="sidebar-book-viewing" id="sidebarBookViewing" href="https://wa.me/255752740781" target="_blank" rel="noopener">Book a Viewing <span aria-hidden="true">↗</span></a>
+    <a class="sidebar-call-now" href="tel:+255752740781">Call now</a>
+  </div>
   <div class="sidebar-foot">Find a comfortable place to call home.<br>© MUNIS APARTMENT</div>
 </aside>
 <section class="hero" id="top" aria-label="Welcome to MUNIS APARTMENT">
@@ -329,7 +335,7 @@ const facilityItems=[["rooms",'<svg viewBox="0 0 24 24"><path d="M3 20V9l9-6 9 6
 document.getElementById("amenities").innerHTML=facilityItems.filter(([key])=>APARTMENT_SETTINGS.facilities[key]?.enabled).map(([key,icon])=>{const item=APARTMENT_SETTINGS.facilities[key];return `<div class="amenity"><span class="amenity-icon" aria-hidden="true">${icon}</span><div><strong>${key==="rooms"?(item.count+" "+item.label):item.label}</strong><small>${item.detail}</small></div></div>`}).join("");
 const coffee=APARTMENT_SETTINGS.facilities.coffeeBar;
 if(!coffee?.enabled){document.getElementById("coffee").hidden=true;}else{document.getElementById("coffeeTitle").innerHTML=coffee.title+"<br>"+coffee.subtitle;document.getElementById("coffeeDescription").textContent=coffee.description;}
-const bookViewing=document.getElementById("bookViewingBtn");const viewingUrl="https://wa.me/"+WA+"?text="+encodeURIComponent("Hello "+APARTMENT_SETTINGS.name+". I would like to book a viewing. Please let me know the available times.");bookViewing.href=viewingUrl;document.getElementById('galleryBookViewing').href=viewingUrl;
+const bookViewing=document.getElementById("bookViewingBtn");const viewingUrl="https://wa.me/"+WA+"?text="+encodeURIComponent("Hello "+APARTMENT_SETTINGS.name+". I would like to book a viewing. Please let me know the available times.");bookViewing.href=viewingUrl;document.getElementById('galleryBookViewing').href=viewingUrl;document.getElementById('sidebarBookViewing').href=viewingUrl;
 const seoTitle=APARTMENT_SETTINGS.pageTitle||APARTMENT_SETTINGS.name+" | Apartments in "+APARTMENT_SETTINGS.area+", Dar es Salaam";
 document.title=seoTitle;
 document.querySelector('meta[name="description"]').content=APARTMENT_SETTINGS.metaDescription;
@@ -372,7 +378,7 @@ const menuToggle=document.getElementById('menuToggle'),sidebarClose=document.get
 function setSidebar(open){document.body.classList.toggle('sidebar-open',open);menuToggle.setAttribute('aria-expanded',String(open));sidebar.setAttribute('aria-hidden',String(!open));}
 menuToggle.addEventListener('click',()=>setSidebar(true));sidebarClose.addEventListener('click',()=>setSidebar(false));sidebarBackdrop.addEventListener('click',()=>setSidebar(false));
 document.querySelectorAll('.sidebar-links a').forEach(link=>link.addEventListener('click',()=>setSidebar(false)));
-document.getElementById('sidebarEnquiry').addEventListener('submit',e=>{e.preventDefault();const d=new FormData(e.target);const msg='Hello MUNIS APARTMENT. Full name: '+d.get('name')+'; Phone number: '+d.get('phone')+'; Apartment: '+d.get('apartment')+'; Message: '+d.get('message');window.open('https://wa.me/'+WA+'?text='+encodeURIComponent(msg),'_blank','noopener')});
+
 document.addEventListener('keydown',e=>{if(e.key==='Escape')setSidebar(false)});
 // No search bar: all visible calls to action lead to a working destination.
 
