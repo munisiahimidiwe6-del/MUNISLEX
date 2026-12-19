@@ -338,6 +338,47 @@ body.sidebar-open .sidebar{transform:translate3d(0,0,0)}
 @media(max-width:760px){.sidebar{width:clamp(230px,62vw,280px);min-width:230px;max-width:280px}.sidebar-head{padding:16px}.sidebar-links a,.sidebar-links a:hover,.sidebar-links a.apply-link{font-size:18px;min-height:48px}}
 @media(prefers-reduced-motion:reduce){.sidebar,.sidebar-backdrop{transition:none!important}}
 
+
+/* House Rules section — isolated presentation overrides. */
+#house-rules{
+ background:#F4F7F8!important;
+ border-radius:0!important;
+ padding:64px 9%!important;
+ margin:0!important;
+ overflow:visible;
+ box-shadow:none!important;
+}
+#house-rules::before,#house-rules::after{content:none!important;display:none!important}
+#house-rules .house-rules-heading{margin:0 0 28px;align-items:end}
+#house-rules .house-rules-heading .eyebrow{display:none!important}
+#house-rules .house-rules-heading h2{
+ margin:0;color:#0F4C5C!important;font-family:'Playfair Display',serif;
+ font-style:normal;font-size:clamp(28px,3vw,38px);font-weight:700;letter-spacing:0
+}
+#house-rules .house-rules-heading h2 em{font-style:normal;color:#0F4C5C!important}
+#house-rules .rules-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px}
+#house-rules .rule-item{
+ min-width:0;display:flex;align-items:center;gap:14px;
+ padding:18px;background:#fff;border:1px solid #DCE6E8;
+ border-radius:12px;box-shadow:none!important
+}
+#house-rules .rule-icon{
+ width:44px;height:44px;min-width:44px;display:grid;place-items:center;
+ border-radius:50%;background:#E6F0F1;color:#0F4C5C
+}
+#house-rules .rule-icon svg{width:21px;height:21px;fill:none;stroke:currentColor;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round}
+#house-rules .rule-copy{min-width:0;display:flex;flex-direction:column;gap:4px}
+#house-rules .rule-copy strong{display:block;margin:0;color:#61777C;font-size:12px;line-height:1.35;font-weight:600}
+#house-rules .rule-copy>span{display:block;color:#1B2A33;font-size:18px;line-height:1.4;font-weight:700}
+#house-rules .rules-help{margin:22px 0 0;color:#61777C;font-size:13px;line-height:1.6}
+#house-rules .rules-help a{color:#0F4C5C;font-weight:700;text-decoration:underline;text-underline-offset:3px}
+@media(max-width:760px){
+ #house-rules{padding:64px 6%!important}
+ #house-rules .rules-grid{grid-template-columns:1fr;gap:12px}
+ #house-rules .rule-item{padding:15px}
+ #house-rules .house-rules-heading{margin-bottom:22px}
+}
+
 </style></head><body>
 <header class="nav"><a class="brand" href="#top">MUNIS APARTMENT</a><button class="menu-toggle" id="menuToggle" type="button" aria-label="Open navigation menu" aria-expanded="false" title="Open menu">☰</button></header>
 <div class="sidebar-backdrop" id="sidebarBackdrop"></div>
@@ -374,7 +415,7 @@ body.sidebar-open .sidebar{transform:translate3d(0,0,0)}
 <section class="section intro" id="about"><div><p class="eyebrow">WELCOME TO MUNIS</p><h2>More than four walls.<br><em>Your own comfort.</em></h2></div><p>Discover inviting spaces that bring together comfort, convenience and everyday style. Browse our featured homes and contact us for details and viewing enquiries.</p></section>
 <section class="section why-choose" id="why-choose"><div class="heading"><div><p class="eyebrow">THE DIFFERENCE</p><h2>Why <em>Choose Us.</em></h2></div><p>Comfort and confidence, every step of the way.</p></div><div class="why-grid"><article><span aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M12 3 20 6v6c0 5-3.4 8-8 9-4.6-1-8-4-8-9V6l8-3Z"/><path d="m8.5 12 2.2 2.2 4.8-5"/></svg></span><h3>Secure</h3><p>A safe and welcoming environment for residents.</p></article><article><span aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M3 12h18M12 3v18M5.6 5.6l12.8 12.8M18.4 5.6 5.6 18.4"/></svg></span><h3>Clean</h3><p>Well-kept spaces designed for everyday comfort.</p></article><article><span aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M20.8 8.8c0 5.2-8.8 11-8.8 11s-8.8-5.8-8.8-11A4.8 4.8 0 0 1 12 6.2a4.8 4.8 0 0 1 8.8 2.6Z"/></svg></span><h3>Affordable</h3><p>Comfortable living with options for different budgets.</p></article><article><span aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M20 10c0 5-8 11-8 11S4 15 4 10a8 8 0 1 1 16 0Z"/><circle cx="12" cy="10" r="2.5"/></svg></span><h3>Central location</h3><p>Convenient access to nearby services and destinations.</p></article></div></section>
 <section class="section" id="rooms"><div class="heading"><div><p class="eyebrow">FIND YOUR SPACE</p><h2>Rooms & <em>Prices.</em></h2></div><p>Choose the room that fits your needs.</p></div><div class="cards" id="roomCards"></div></section>
-<section class="section" id="house-rules" style="background:#fffaf6"><div class="heading"><div><p class="eyebrow">A COMFORTABLE STAY</p><h2>House <em>Rules.</em></h2></div><p>Simple guidelines for all residents.</p></div><div class="rules-grid" id="houseRulesGrid"></div></section>
+<section class="section" id="house-rules"><div class="heading house-rules-heading"><div><h2>House Rules</h2></div><p>Simple guidelines for all residents.</p></div><div class="rules-grid" id="houseRulesGrid"></div><p class="rules-help">Questions about the rules? <a id="houseRulesWhatsApp" href="https://wa.me/255752740781" target="_blank" rel="noopener">Message us on WhatsApp</a></p></section>
 <section class="section" id="location" style="padding-bottom:35px"><div class="location-strip" style="padding:0;background:transparent"><div><p class="eyebrow">FIND US</p><h2>Our Location</h2><p id="propertyAddress">Mikocheni, Dar es Salaam</p></div><a class="outlinebtn" id="directionsButton" href="https://www.google.com/maps/search/?api=1&amp;query=Mikocheni%2C%20Dar%20es%20Salaam" target="_blank" rel="noopener">Get directions ↗</a></div><div style="margin-top:25px;border-radius:14px;overflow:hidden;border:1px solid #eee;height:350px"><iframe id="googleMap" title="Map showing Mikocheni, Dar es Salaam" src="https://maps.google.com/maps?q=Mikocheni%2C%20Dar%20es%20Salaam&amp;t=&amp;z=14&amp;ie=UTF8&amp;iwloc=&amp;output=embed" width="100%" height="100%" style="border:0" loading="lazy" referrerpolicy="no-referrer-when-downgrade" allowfullscreen></iframe></div></section>
 <section class="section" id="gallery"><div class="heading"><div><p class="eyebrow">MUNIS APARTMENT</p><h2>Explore our <em>gallery.</em></h2></div><p>Real spaces. A welcoming place to stay.</p></div><div class="gallery-grid" id="galleryGrid" aria-label="Apartment photo gallery"></div><div class="gallery-action"><a class="cta" id="galleryBookViewing" href="#contact">Book a Viewing ↗</a></div><p class="note">Contact our team for current room availability, pricing and viewing arrangements.</p></section>
 <div class="gallery-lightbox" id="galleryLightbox" role="dialog" aria-modal="true" aria-label="Gallery image viewer" aria-hidden="true">
@@ -460,8 +501,16 @@ document.getElementById('faqList').innerHTML=APARTMENT_SETTINGS.faqs.map(item=>'
 document.getElementById('testimonialCards').innerHTML=APARTMENT_SETTINGS.testimonials.map(item=>'<article class="testimonial-card"><div class="testimonial-stars" aria-label="Five stars">★★★★★</div><blockquote>“'+item.quote+'”</blockquote><strong>'+item.name+'</strong><small>'+item.stay+'</small></article>').join('');
 const roomCards=document.getElementById('roomCards');
 roomCards.innerHTML=APARTMENT_SETTINGS.rooms.map(room=>{const status=room.status.toLowerCase()==='taken'?'taken':'available';const msg='Hello '+APARTMENT_SETTINGS.name+'. I would like to enquire about the '+room.type+' room. Size: '+room.size+'. Price: TSh '+room.price+' per month.';return '<article class="room-card"><span class="room-status '+status+'">'+room.status+'</span><h3>'+room.type+'</h3><div class="room-price">TSh '+room.price+' <small style="font-size:11px;color:#777;font-weight:500">/ month</small></div><div class="room-details"><span class="room-size-detail"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 20 20 4M7 4h13v13M4 7v13h13"/></svg><strong>'+room.size+'</strong></span><span class="room-furnishing-detail"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 13V9a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2v4M3 18v-5h18v5M5 18v2m14-2v2M7 13V9h10v4"/></svg>'+room.furnished+'</span></div><a class="enquire-btn" href="https://wa.me/'+WA+'?text='+encodeURIComponent(msg)+'" target="_blank" rel="noopener">Enquire on WhatsApp ↗</a></article>';}).join('');
-const ruleLabels=[['Deposit',APARTMENT_SETTINGS.houseRules.deposit],['Minimum stay',APARTMENT_SETTINGS.houseRules.minimumStay],['Visitors',APARTMENT_SETTINGS.houseRules.visitors],['Pets',APARTMENT_SETTINGS.houseRules.pets],['Check-in time',APARTMENT_SETTINGS.houseRules.checkIn]];
-document.getElementById('houseRulesGrid').innerHTML=ruleLabels.map(([label,value])=>'<div class="rule-item"><strong>'+label+'</strong><span>'+value+'</span></div>').join('');
+const ruleLabels=[
+ ['Deposit',APARTMENT_SETTINGS.houseRules.deposit,'<path d="M3 7h18v13H3z"/><path d="M3 7V5a2 2 0 0 1 2-2h14v4M16 13h5"/>'],
+ ['Minimum stay',APARTMENT_SETTINGS.houseRules.minimumStay,'<rect x="3" y="4" width="18" height="17" rx="2"/><path d="M16 2v4M8 2v4M3 10h18"/>'],
+ ['Visitors',APARTMENT_SETTINGS.houseRules.visitors,'<path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M22 21v-2a4 4 0 0 0-3-3.87M16 3.13a4 4 0 0 1 0 7.75"/>'],
+ ['Pets',APARTMENT_SETTINGS.houseRules.pets,'<path d="M3 3l18 18"/><path d="M10 6.5c-.8-1.2-2-1.8-3-1.4-1.4.5-1.7 2.3-.8 3.7M14 6.5c.8-1.2 2-1.8 3-1.4 1.4.5 1.7 2.3.8 3.7M5.5 13c-1.7 1-2.5 2.6-1.8 4.2.6 1.4 2.1 1.8 3.6 1.2l2.1-.9c1.7-.7 3.5-.7 5.2 0l2.1.9c1.5.6 3 .2 3.6-1.2.7-1.6-.1-3.2-1.8-4.2"/>'],
+ ['Check-in time',APARTMENT_SETTINGS.houseRules.checkIn,'<circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/>']
+];
+const ruleIcons={wallet:'',calendar:'',users:'',pets:'',clock:''};
+document.getElementById('houseRulesGrid').innerHTML=ruleLabels.map(([label,value,icon])=>'<article class="rule-item"><span class="rule-icon" aria-hidden="true"><svg viewBox="0 0 24 24">'+icon+'</svg></span><div class="rule-copy"><strong>'+label+'</strong><span>'+value+'</span></div></article>').join('');
+const rulesWhatsApp=document.getElementById('houseRulesWhatsApp');if(rulesWhatsApp)rulesWhatsApp.href='https://wa.me/'+WA+'?text='+encodeURIComponent('Hello MUNIS APARTMENT, I have a question about the house rules.');
 const menuToggle=document.getElementById('menuToggle'),sidebarClose=document.getElementById('sidebarClose'),sidebarBackdrop=document.getElementById('sidebarBackdrop'),sidebar=document.getElementById('sidebar');
 function setSidebar(open){document.body.classList.toggle('sidebar-open',open);menuToggle.setAttribute('aria-expanded',String(open));sidebar.setAttribute('aria-hidden',String(!open));}
 menuToggle.addEventListener('click',()=>setSidebar(true));sidebarClose.addEventListener('click',()=>setSidebar(false));sidebarBackdrop.addEventListener('click',()=>setSidebar(false));
