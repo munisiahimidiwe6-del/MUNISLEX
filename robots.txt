@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://munis-apartment.vercel.app/sitemap.xml
