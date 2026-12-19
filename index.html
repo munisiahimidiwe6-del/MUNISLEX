@@ -1,5 +1,21 @@
 <!doctype html>
 <html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="description" content="Find your next comfortable home with MUNIS APARTMENT"><title>MUNIS APARTMENT</title>
+<script>
+/* =========================================================
+   CLIENT SETTINGS — edit these values for each new apartment
+   ========================================================= */
+const APARTMENT_SETTINGS = {
+  name: "MUNIS APARTMENT",
+  phone: "+255752740781",
+  whatsapp: "255752740781",
+  address: "Mikocheni, Dar es Salaam",
+  monthlyPrice: "XXX,XXX",
+  advanceMonths: "XXX",
+  email: "", // Add the client's email address here
+  googleMapsUrl: "https://www.google.com/maps/search/?api=1&query=Mikocheni%2C%20Dar%20es%20Salaam",
+  googleMapsEmbedUrl: "https://maps.google.com/maps?q=Mikocheni%2C%20Dar%20es%20Salaam&t=&z=14&ie=UTF8&iwloc=&output=embed"
+};
+</script>
 <style>
 @import url('https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&display=swap');
 :root{--orange:#f47b35;--purple:#7453d6;--ink:#202126;--muted:#777780;--soft:#fff8f3}
@@ -26,7 +42,7 @@ body.sidebar-open .sidebar{transform:translateX(0)}body.sidebar-open .sidebar-ba
 
 .pricing-strip{padding:25px 9%;display:flex;align-items:center;justify-content:center;gap:14px;flex-wrap:wrap;background:#fffaf6;border-bottom:1px solid #f0e8e0;text-align:center}.pricing-strip strong{font-size:clamp(16px,2.5vw,22px);color:var(--orange)}.pricing-strip span{font-size:13px;color:#5f5a55}.pricing-strip .terms{padding-left:14px;border-left:1px solid #e6d9ce}@media(max-width:600px){.pricing-strip{gap:8px}.pricing-strip .terms{padding-left:0;border-left:0;width:100%}}
 </style></head><body>
-<header class="nav"><a class="brand" href="#top">MUNIS APARTMENT</a><button class="menu-toggle" id="menuToggle" type="button" aria-label="Open right-side navigation menu" aria-expanded="false" title="Open menu">☰</button></header>
+<header class="nav"><a class="brand" href="#top">MUNIS APARTMENT</a><button class="menu-toggle" id="menuToggle" type="button" aria-label="Open navigation menu" aria-expanded="false" title="Open menu">☰</button></header>
 <div class="sidebar-backdrop" id="sidebarBackdrop"></div>
 <aside class="sidebar" id="sidebar" aria-label="Main navigation" aria-hidden="true">
   <div class="sidebar-head"><a class="brand" href="#top">MUNIS APARTMENT</a><button class="sidebar-close" id="sidebarClose" type="button" aria-label="Close navigation menu">×</button></div>
@@ -52,9 +68,9 @@ body.sidebar-open .sidebar{transform:translateX(0)}body.sidebar-open .sidebar-ba
 </aside>
 <section class="hero" id="top"><div><p class="eyebrow">MUNIS APARTMENT · LIVE BETTER</p><h1>Where Your <span class="dream">Dream Home</span> Becomes Reality.</h1><p>Find the right place to call home with thoughtfully selected apartments and a simple, welcoming experience.</p><div class="hero-actions"><a class="darkbtn" href="#gallery">Get Started ↗</a><a class="outlinebtn" href="#about">Learn More</a></div></div><img class="hero-photo" src="https://images.unsplash.com/photo-1600607687939-ce8a6c25118c?auto=format&fit=crop&w=1800&q=90" alt="Real photograph of a bright modern apartment interior, featuring spacious living room and natural light"><form class="searchbar" id="propertySearch"><div class="searchfield"><label>LOCATION</label><select id="searchLocation"><option value="all">Any location</option><option>Dar es Salaam</option></select></div><div class="searchfield"><label>TYPE</label><select id="searchType"><option value="all">Apartment</option></select></div><div class="searchfield"><label>BUDGET</label><select id="searchBudget"><option value="all">Any budget</option><option value="ask">Price on request</option></select></div><button class="searchbtn" type="submit" aria-label="Search apartments">⌕</button></form></section>
 <section class="amenities" aria-label="Apartment facilities and availability"><div class="amenity"><span class="amenity-icon" aria-hidden="true">⌂</span><div><strong class="availability">20 Rooms Available</strong><small>Comfortable accommodation</small></div></div><div class="amenity"><span class="amenity-icon" aria-hidden="true">⌁</span><div><strong>Free Wi-Fi</strong><small>Stay connected</small></div></div><div class="amenity"><span class="amenity-icon" aria-hidden="true">▣</span><div><strong>Parking Area</strong><small>Convenient guest parking</small></div></div><div class="amenity"><span class="amenity-icon" aria-hidden="true">◈</span><div><strong>24/7 Full Security</strong><small>Security around the clock</small></div></div></section>
-<section class="pricing-strip" aria-label="Apartment pricing and payment terms"><strong>From TSh XXX,XXX per month</strong><span class="terms">Pay XXX months in advance</span></section>
+<section class="pricing-strip" aria-label="Apartment pricing and payment terms"><strong id="monthlyPrice">From TSh XXX,XXX per month</strong><span class="terms" id="paymentTerms">Pay XXX months in advance</span></section>
 <section class="section intro" id="about"><div><p class="eyebrow">WELCOME TO MUNIS</p><h2>More than four walls.<br><em>Your own comfort.</em></h2></div><p>Discover inviting spaces that bring together comfort, convenience and everyday style. Browse our featured homes and contact us for details and viewing enquiries.</p></section>
-<section class="location-strip" id="location"><div><p class="eyebrow">FIND US</p><h2>Our Location</h2><p>Dar es Salaam, Tanzania · Contact us for the exact property address and directions.</p></div><a class="outlinebtn" href="#contact">Ask for directions ↗</a></section>
+<section class="section" id="location" style="padding-bottom:35px"><div class="location-strip" style="padding:0;background:transparent"><div><p class="eyebrow">FIND US</p><h2>Our Location</h2><p id="propertyAddress">Mikocheni, Dar es Salaam</p></div><a class="outlinebtn" id="directionsButton" href="https://www.google.com/maps/search/?api=1&amp;query=Mikocheni%2C%20Dar%20es%20Salaam" target="_blank" rel="noopener">Get directions ↗</a></div><div style="margin-top:25px;border-radius:14px;overflow:hidden;border:1px solid #eee;height:350px"><iframe id="googleMap" title="Map showing Mikocheni, Dar es Salaam" src="https://maps.google.com/maps?q=Mikocheni%2C%20Dar%20es%20Salaam&amp;t=&amp;z=14&amp;ie=UTF8&amp;iwloc=&amp;output=embed" width="100%" height="100%" style="border:0" loading="lazy" referrerpolicy="no-referrer-when-downgrade" allowfullscreen></iframe></div></section>
 <section class="section" id="gallery"><div class="heading"><div><p class="eyebrow">MUNIS APARTMENT</p><h2>Explore our <em>gallery.</em></h2></div><p>Real spaces. A welcoming place to stay.</p></div><div class="cards">
 <article class="card"><img src="https://images.unsplash.com/photo-1600607687939-ce8a6c25118c?auto=format&fit=crop&w=900&q=85" alt="Modern apartment living space"><div class="meta">MUNIS APARTMENT</div><h3>Comfortable Living Spaces</h3><p>Bright, clean and thoughtfully furnished interiors.</p><a href="#contact">Enquire about availability ↗</a></article>
 <article class="card"><img src="https://images.unsplash.com/photo-1600607687920-4e2a09cf159d?auto=format&fit=crop&w=900&q=85" alt="Apartment lounge and dining area"><div class="meta">SHARED LIVING AREA</div><h3>Living & Dining</h3><p>Relax and enjoy a welcoming shared space.</p><a href="#contact">Enquire about availability ↗</a></article>
@@ -64,9 +80,20 @@ body.sidebar-open .sidebar{transform:translateX(0)}body.sidebar-open .sidebar-ba
 <section class="section coffee" id="coffee"><div><p class="eyebrow">PAUSE · SIP · ENJOY</p><h2>Our <em>Coffee Bar</em><br>for hot beverages.</h2><p>Take a relaxing break with a warm cup, from rich freshly brewed coffee to soothing tea and comforting chocolate. A welcoming little corner for your morning ritual or an afternoon pause.</p><div class="drinklist"><div>Espresso<small>Bold, rich coffee</small></div><div>Cappuccino<small>Espresso with steamed milk</small></div><div>Latte<small>Smooth and creamy</small></div><div>Hot Chocolate<small>Warm cocoa comfort</small></div><div>Black Tea<small>Classic and refreshing</small></div><div>Herbal Tea<small>Gentle, calming infusions</small></div></div><a class="cta" href="#contact">Ask about our coffee bar ↗</a></div><img src="https://images.unsplash.com/photo-1495474472287-4d71bcdd2085?auto=format&fit=crop&w=1100&q=85" alt="Coffee bar serving hot beverages"></section>
 <section class="band"><p class="eyebrow">THE MUNIS EXPERIENCE</p><h2>Good living is in<br><em>the details.</em></h2><p>Comfort. Convenience. A place that feels like yours.</p></section>
 <section class="section contact" id="contact"><div><p class="eyebrow">LET'S FIND YOUR HOME</p><h2>Your next home<br>could be <em>here.</em></h2><p>Send us an enquiry to learn about current availability and viewing arrangements.</p></div><form id="form"><label>Your name<input name="name" required placeholder="Full name"></label><label>Phone number<input name="phone" required placeholder="+255..."></label><label>Apartment<select name="home"><option>Munis Apartment</option></select></label><label>Message<textarea name="message" rows="4" placeholder="Tell us what you are looking for"></textarea></label><button type="submit">Send enquiry on WhatsApp ↗</button><a class="cta" href="tel:+255752740781" style="display:block;text-align:center">Call now ☎</a></form></section>
-<footer><strong>MUNIS APARTMENT</strong><span>© <span id="year"></span> · All rights reserved</span><a href="#">Back to top ↑</a></footer>
+<footer><strong id="footerBrand">MUNIS APARTMENT</strong><span id="footerEmail"></span><span>© <span id="year"></span> · All rights reserved</span><a href="#">Back to top ↑</a></footer>
 <script>
-const WA='255752740781';document.getElementById('year').textContent=new Date().getFullYear();
+const WA=APARTMENT_SETTINGS.whatsapp;
+document.querySelectorAll('.brand').forEach(el=>el.textContent=APARTMENT_SETTINGS.name);
+document.getElementById('footerBrand').textContent=APARTMENT_SETTINGS.name;
+document.getElementById('monthlyPrice').textContent='From TSh '+APARTMENT_SETTINGS.monthlyPrice+' per month';
+document.getElementById('paymentTerms').textContent='Pay '+APARTMENT_SETTINGS.advanceMonths+' months in advance';
+document.getElementById('propertyAddress').textContent=APARTMENT_SETTINGS.address;
+document.getElementById('directionsButton').href=APARTMENT_SETTINGS.googleMapsUrl;
+document.getElementById('googleMap').src=APARTMENT_SETTINGS.googleMapsEmbedUrl;
+document.getElementById('googleMap').title='Map showing '+APARTMENT_SETTINGS.address;
+document.querySelectorAll('a[href^="tel:"]').forEach(a=>a.href='tel:'+APARTMENT_SETTINGS.phone);
+const footerEmail=document.getElementById('footerEmail');if(APARTMENT_SETTINGS.email){footerEmail.textContent=APARTMENT_SETTINGS.email;footerEmail.style.display='inline';}else{footerEmail.style.display='none';}
+document.getElementById('year').textContent=new Date().getFullYear();
 const menuToggle=document.getElementById('menuToggle'),sidebarClose=document.getElementById('sidebarClose'),sidebarBackdrop=document.getElementById('sidebarBackdrop'),sidebar=document.getElementById('sidebar');
 function setSidebar(open){document.body.classList.toggle('sidebar-open',open);menuToggle.setAttribute('aria-expanded',String(open));sidebar.setAttribute('aria-hidden',String(!open));}
 menuToggle.addEventListener('click',()=>setSidebar(true));sidebarClose.addEventListener('click',()=>setSidebar(false));sidebarBackdrop.addEventListener('click',()=>setSidebar(false));
