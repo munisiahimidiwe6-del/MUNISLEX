@@ -250,6 +250,29 @@ body{padding-bottom:80px}
 .sidebar-call-now{font-size:12px;font-weight:600;color:#60636a;text-decoration:underline;text-underline-offset:3px}
 .sidebar-foot{margin-top:auto;padding:13px 0 0;border-top:1px solid #eee8e2;color:#777;font-size:11px;line-height:1.55}
 @media(max-height:700px){.sidebar-head{padding-top:12px;padding-bottom:12px}.sidebar-links{margin:6px 0 10px}.sidebar-links a,.sidebar-links a:hover{min-height:40px;padding-top:8px;padding-bottom:8px;font-size:15px}.sidebar-actions{gap:6px;margin-bottom:8px}.sidebar-book-viewing{padding:11px 16px}.sidebar-foot{padding-top:9px;font-size:10px}}
+
+/* Footer refinement: simple text socials, clean bottom row, and no trailing page gap. */
+html,body{min-height:100%;background:var(--teal)}
+body{min-height:100vh;display:flex;flex-direction:column;margin:0}
+.site-footer{width:100%;margin-top:auto;flex-shrink:0;padding:42px 9% 18px;gap:28px}
+.site-footer h3{color:#fff}
+.site-footer p,.site-footer .footer-links a{color:#fff}
+.footer-social{display:flex;flex-direction:row;align-items:center;gap:18px;flex-wrap:wrap}
+.footer-social a{display:inline-flex;align-items:center;justify-content:flex-start;min-height:44px;padding:0 2px;color:#fff!important;font-size:17px;line-height:1.3;font-weight:500;text-decoration:none;opacity:1!important;border:0!important;border-radius:0!important;background:transparent!important;transform:none!important}
+.footer-social a:hover,.footer-social a:focus-visible,.footer-social a:active{text-decoration:underline;text-underline-offset:4px}
+.footer-social a[hidden]{display:none!important}
+.footer-bottom{grid-column:1/-1;display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:nowrap;border:0!important;border-radius:0!important;box-shadow:none!important;background:transparent!important;padding:0;margin:0;color:#fff}
+.footer-bottom span,.footer-bottom>a{font-size:12px;line-height:1.4;white-space:nowrap;color:#fff!important;opacity:1!important}
+.footer-bottom>a{text-decoration:underline;text-underline-offset:3px}
+.floating-whatsapp{position:fixed;right:16px;bottom:16px;z-index:20}
+@media(max-width:760px){
+ .site-footer{padding:34px 6% 18px;gap:20px}
+ .footer-social{gap:16px}
+ .footer-social a{font-size:17px}
+ .footer-bottom{gap:8px}
+ .footer-bottom span,.footer-bottom>a{font-size:clamp(9px,2.65vw,12px)}
+}
+
 </style></head><body>
 <header class="nav"><a class="brand" href="#top">MUNIS APARTMENT</a><button class="menu-toggle" id="menuToggle" type="button" aria-label="Open navigation menu" aria-expanded="false" title="Open menu">☰</button></header>
 <div class="sidebar-backdrop" id="sidebarBackdrop"></div>
@@ -302,7 +325,7 @@ body{padding-bottom:80px}
 <section class="section contact" id="contact"><div><p class="eyebrow">LET'S FIND YOUR HOME</p><h2>Your next home<br>could be <em>here.</em></h2><p>Send us an enquiry to learn about current availability and viewing arrangements.</p></div><form id="form"><label>Your name<input name="name" required placeholder="Full name"></label><label>Phone number<input name="phone" required placeholder="+255..."></label><label>Apartment<select name="home"><option>Munis Apartment</option></select></label><label>Message<textarea name="message" rows="4" placeholder="Tell us what you are looking for"></textarea></label><button type="submit">Send enquiry on WhatsApp ↗</button><a class="cta" href="tel:+255752740781" style="display:block;text-align:center">Call now ☎</a></form></section>
 
 
-<footer class="site-footer"><div><h3 id="footerBrand">MUNIS APARTMENT</h3><p>A comfortable place to call home.</p></div><div><h3>Contact</h3><div class="footer-links"><a id="footerPhone" href="tel:+255752740781">Phone: +255752740781</a><a id="footerWhatsApp" href="https://wa.me/255752740781" target="_blank" rel="noopener">WhatsApp us</a><a id="footerEmail" href="mailto:">Email us</a></div></div><div><h3>Follow us</h3><div class="footer-social" aria-label="Social media links"><a id="footerInstagram" href="#" target="_blank" rel="noopener noreferrer" aria-label="Follow MUNIS APARTMENT on Instagram" title="Instagram" hidden><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="5" fill="none" stroke="currentColor" stroke-width="2"/><circle cx="12" cy="12" r="4" fill="none" stroke="currentColor" stroke-width="2"/><circle cx="17.6" cy="6.7" r="1.2"/></svg></a><a id="footerFacebook" href="#" target="_blank" rel="noopener noreferrer" aria-label="Follow MUNIS APARTMENT on Facebook" title="Facebook" hidden><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M13.5 21v-8h2.8l.4-3h-3.2V8.1c0-.9.3-1.5 1.6-1.5h1.7V3.9c-.3 0-1.3-.1-2.5-.1-2.5 0-4.2 1.5-4.2 4.3V10H7.3v3h2.8v8z"/></svg></a><a id="footerTikTok" href="#" target="_blank" rel="noopener noreferrer" aria-label="Follow MUNIS APARTMENT on TikTok" title="TikTok" hidden><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M19.6 8.2a7.1 7.1 0 0 1-4.2-1.4v7.1a5.8 5.8 0 1 1-5-5.7v3a2.8 2.8 0 1 0 2 2.7V2.5h3a4.2 4.2 0 0 0 4.2 4.2z"/></svg></a></div></div><div class="footer-bottom"><span>© <span id="year"></span> <span id="footerCopyrightName">MUNIS APARTMENT</span>. All rights reserved.</span><a href="#top">Back to top ↑</a></div></footer>
+<footer class="site-footer"><div><h3 id="footerBrand">MUNIS APARTMENT</h3><p>A comfortable place to call home.</p></div><div><h3>Contact</h3><div class="footer-links"><a id="footerPhone" href="tel:+255752740781">Phone: +255752740781</a><a id="footerWhatsApp" href="https://wa.me/255752740781" target="_blank" rel="noopener">WhatsApp us</a><a id="footerEmail" href="mailto:">Email us</a></div></div><div><h3>Follow us</h3><div class="footer-social" aria-label="Social media links"><a id="footerInstagram" href="#" target="_blank" rel="noopener noreferrer" hidden>Instagram</a><a id="footerFacebook" href="#" target="_blank" rel="noopener noreferrer" hidden>Facebook</a><a id="footerTikTok" href="#" target="_blank" rel="noopener noreferrer" hidden>TikTok</a></div></div><div class="footer-bottom"><span>© <span id="year"></span> <span id="footerCopyrightName">MUNIS APARTMENT</span>. All rights reserved.</span><a href="#top">Back to top ↑</a></div></footer>
 <a class="floating-whatsapp" id="floatingWhatsApp" href="https://wa.me/255752740781" target="_blank" rel="noopener" aria-label="Chat with MUNIS APARTMENT on WhatsApp" title="Chat on WhatsApp"><svg viewBox="0 0 32 32" aria-hidden="true"><path d="M16 3.2A12.6 12.6 0 0 0 5.2 22.3L3.5 28.7l6.6-1.7A12.7 12.7 0 1 0 16 3.2Zm0 22.9c-2 0-3.9-.6-5.5-1.7l-.4-.2-3.9 1 1-3.8-.3-.4A10.1 10.1 0 1 1 16 26.1Zm5.6-7.6c-.3-.2-1.8-.9-2.1-1s-.5-.2-.7.2-.8 1-1 1.2-.4.2-.7.1a8.2 8.2 0 0 1-2.4-1.5 9 9 0 0 1-1.7-2.1c-.2-.3 0-.5.1-.7l.5-.6c.2-.2.2-.4.3-.6.1-.2 0-.4 0-.6s-.7-1.7-1-2.3c-.2-.5-.5-.5-.7-.5h-.6c-.2 0-.6.1-.9.4s-1.2 1.2-1.2 2.8 1.2 3.2 1.4 3.4a11.5 11.5 0 0 0 4.4 3.9c.6.3 1.1.5 1.5.6.6.2 1.2.2 1.7.1.5-.1 1.8-.7 2-1.4.3-.7.3-1.3.2-1.4-.1-.2-.3-.3-.6-.4Z"/></svg></a>
 <script>
 const WA=APARTMENT_SETTINGS.whatsapp;
