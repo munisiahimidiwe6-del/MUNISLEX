@@ -21,10 +21,10 @@ const APARTMENT_SETTINGS = {
   googleMapsUrl: "https://www.google.com/maps/search/?api=1&query=Mikocheni%2C%20Dar%20es%20Salaam",
   googleMapsEmbedUrl: "https://maps.google.com/maps?q=Mikocheni%2C%20Dar%20es%20Salaam&t=&z=14&ie=UTF8&iwloc=&output=embed",
   facilities: {
-    rooms: { enabled: true, label: "20 Rooms Available", detail: "Comfortable accommodation" },
+    rooms: { enabled: true, count: 20, label: "Rooms Available", detail: "Comfortable accommodation" },
     wifi: { enabled: true, label: "Free Wi-Fi", detail: "Stay connected" },
-    parking: { enabled: true, label: "Parking Area", detail: "Convenient guest parking" },
-    security: { enabled: true, label: "24/7 Full Security", detail: "Security around the clock" },
+    parking: { enabled: true, label: "Parking", detail: "Convenient guest parking" },
+    security: { enabled: true, label: "24/7 Security", detail: "Security around the clock" },
     coffeeBar: { enabled: true, title: "Our Coffee Bar", subtitle: "for hot beverages.", description: "Take a relaxing break with a warm cup, from rich freshly brewed coffee to soothing tea and comforting chocolate." }
   },
   rooms: [
@@ -177,6 +177,38 @@ h1,h2,h3,.brand,.sidebar-head .brand{font-family:'Playfair Display',serif}
 .floating-whatsapp svg{width:24px;height:24px}
 body{padding-bottom:80px}
 .darkbtn,.cta,.contact button,.sidebar-enquiry button,.enquire-btn,.searchbtn,.package-link{color:#0F4C5C!important}
+
+/* Hero refresh — full-bleed photographic banner */
+.hero{display:flex;align-items:center;min-height:clamp(540px,68vw,700px);padding:clamp(72px,10vw,130px) 9%;background-image:linear-gradient(90deg,rgba(5,28,34,.78) 0%,rgba(5,28,34,.57) 48%,rgba(5,28,34,.20) 100%),url("https://images.unsplash.com/photo-1600607687939-ce8a6c25118c?auto=format&fit=crop&w=2200&q=88");background-size:cover;background-position:center 52%;color:#fff;overflow:hidden}
+.hero-content{position:relative;z-index:1;width:min(720px,100%);max-width:720px}
+.hero .eyebrow{color:#f0bd78;font-size:11px;letter-spacing:2.3px}
+.hero h1{max-width:760px;margin:20px 0 16px;color:#fff;font-family:'Playfair Display',Georgia,serif;font-size:clamp(39px,6.1vw,76px);line-height:1.08;letter-spacing:-1.2px;text-wrap:balance}
+.hero .dream{color:#f0bd78;background:none;padding:0}
+.hero p:not(.eyebrow){max-width:540px;margin:0;color:rgba(255,255,255,.92);font-size:clamp(14px,1.5vw,17px);line-height:1.75}
+.hero-actions{display:flex;flex-wrap:wrap;gap:14px;margin-top:30px}
+.hero .darkbtn{display:inline-flex;align-items:center;gap:10px;background:#E0A458;color:#0F4C5C;border:1px solid #E0A458;padding:15px 23px;border-radius:9px;font-weight:800}
+.hero .darkbtn:hover{background:#edb96f;border-color:#edb96f}
+.hero .outlinebtn{display:inline-flex;align-items:center;justify-content:center;background:rgba(255,255,255,.04);border:1.5px solid rgba(255,255,255,.88);color:#fff;padding:15px 23px;border-radius:9px}
+.hero .outlinebtn:hover{background:#fff;color:#0F4C5C}
+.amenities{padding:28px 9%;grid-template-columns:repeat(4,minmax(0,1fr));gap:14px;background:#fff}
+.amenity{min-width:0}
+.amenity-icon{background:#edf4f5;color:#0F4C5C}
+.amenity-icon svg{width:22px;height:22px;fill:none;stroke:currentColor;stroke-width:1.65;stroke-linecap:round;stroke-linejoin:round}
+@media(max-width:760px){
+ .hero{min-height:590px;padding:88px 7% 76px;background-position:58% center;background-image:linear-gradient(90deg,rgba(5,28,34,.80) 0%,rgba(5,28,34,.64) 62%,rgba(5,28,34,.38) 100%),url("https://images.unsplash.com/photo-1600607687939-ce8a6c25118c?auto=format&fit=crop&w=1200&q=85")}
+ .hero-content{width:100%}
+ .hero h1{font-size:clamp(39px,10.2vw,54px);line-height:1.12;letter-spacing:-.7px;margin:18px 0 15px;max-width:560px}
+ .hero p:not(.eyebrow){font-size:15px;line-height:1.7;max-width:440px}
+ .hero-actions{margin-top:25px;gap:11px}
+ .hero .darkbtn,.hero .outlinebtn{padding:14px 17px;font-size:12px}
+ .amenities{grid-template-columns:repeat(2,minmax(0,1fr));padding:22px 6%;gap:10px}
+}
+@media(max-width:360px){
+ .hero{min-height:560px;padding-left:6%;padding-right:6%}
+ .hero h1{font-size:37px}
+ .hero-actions{align-items:stretch}
+ .hero .darkbtn,.hero .outlinebtn{padding:13px 12px}
+}
 </style></head><body>
 <header class="nav"><a class="brand" href="#top">MUNIS APARTMENT</a><button class="menu-toggle" id="menuToggle" type="button" aria-label="Open navigation menu" aria-expanded="false" title="Open menu">☰</button></header>
 <div class="sidebar-backdrop" id="sidebarBackdrop"></div>
@@ -206,7 +238,17 @@ body{padding-bottom:80px}
   </form>
   <div class="sidebar-foot">Find a comfortable place to call home.<br>© MUNIS APARTMENT</div>
 </aside>
-<section class="hero" id="top"><div><p class="eyebrow">MUNIS APARTMENT · LIVE BETTER</p><h1>Where Your <span class="dream">Dream Home</span> Becomes Reality.</h1><p>Find the right place to call home with thoughtfully selected apartments and a simple, welcoming experience.</p><div class="hero-actions"><a class="darkbtn" id="bookViewingBtn" href="https://wa.me/255752740781" target="_blank" rel="noopener">Book a Viewing ↗</a><a class="outlinebtn" href="#rooms">View Rooms</a></div></div><img class="hero-photo" src="https://images.unsplash.com/photo-1600607687939-ce8a6c25118c?auto=format&fit=crop&w=1400&q=75" srcset="https://images.unsplash.com/photo-1600607687939-ce8a6c25118c?auto=format&fit=crop&w=720&q=68 720w, https://images.unsplash.com/photo-1600607687939-ce8a6c25118c?auto=format&fit=crop&w=1400&q=75 1400w" sizes="(max-width: 760px) 88vw, 84vw" alt="Real photograph of a bright modern apartment interior, featuring spacious living room and natural light" loading="eager" fetchpriority="high" decoding="async"><form class="searchbar" id="propertySearch"><div class="searchfield"><label>LOCATION</label><select id="searchLocation"><option value="all">Any location</option><option>Dar es Salaam</option></select></div><div class="searchfield"><label>TYPE</label><select id="searchType"><option value="all">Apartment</option></select></div><div class="searchfield"><label>BUDGET</label><select id="searchBudget"><option value="all">Any budget</option><option value="ask">Price on request</option></select></div><button class="searchbtn" type="submit" aria-label="Search apartments"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="10.8" cy="10.8" r="6.8"/><path d="m16 16 5 5"/></svg></button></form></section>
+<section class="hero" id="top" aria-label="Welcome to MUNIS APARTMENT">
+  <div class="hero-content">
+    <p class="eyebrow">WELCOME TO MUNIS APARTMENT</p>
+    <h1>Find a Place <span class="dream">To Call Home.</span></h1>
+    <p>Comfortable spaces, thoughtful facilities and a welcoming place to make everyday living feel easier.</p>
+    <div class="hero-actions">
+      <a class="darkbtn" id="bookViewingBtn" href="https://wa.me/255752740781" target="_blank" rel="noopener">Book a Viewing <span aria-hidden="true">↗</span></a>
+      <a class="outlinebtn" href="#rooms">View Rooms</a>
+    </div>
+  </div>
+</section>
 <section class="amenities" id="amenities" aria-label="Apartment facilities and availability"></section>
 <section class="pricing-strip" aria-label="Apartment pricing and payment terms"><strong id="monthlyPrice">Contact us for current monthly rent</strong><span class="terms" id="paymentTerms">Confirm advance payment terms with management</span></section>
 <section class="section intro" id="about"><div><p class="eyebrow">WELCOME TO MUNIS</p><h2>More than four walls.<br><em>Your own comfort.</em></h2></div><p>Discover inviting spaces that bring together comfort, convenience and everyday style. Browse our featured homes and contact us for details and viewing enquiries.</p></section>
@@ -248,7 +290,7 @@ if('IntersectionObserver' in window){const revealObserver=new IntersectionObserv
 
 // CLIENT SETTINGS: edit APARTMENT_SETTINGS.facilities above to enable, disable or rename facilities per property.
 const facilityItems=[["rooms",'<svg viewBox="0 0 24 24"><path d="M3 20V9l9-6 9 6v11M8 20v-7h8v7"/></svg>'],["wifi",'<svg viewBox="0 0 24 24"><path d="M3 9a14 14 0 0 1 18 0M6 12a9 9 0 0 1 12 0M9 15a5 5 0 0 1 6 0"/><path d="M12 19h.01"/></svg>'],["parking",'<svg viewBox="0 0 24 24"><rect x="4" y="3" width="16" height="18" rx="2"/><path d="M9 17V7h4a3 3 0 0 1 0 6H9"/></svg>'],["security",'<svg viewBox="0 0 24 24"><path d="M12 3 20 6v6c0 5-3.4 8-8 9-4.6-1-8-4-8-9V6l8-3Z"/><path d="m8.5 12 2.2 2.2 4.8-5"/></svg>']];
-document.getElementById("amenities").innerHTML=facilityItems.filter(([key])=>APARTMENT_SETTINGS.facilities[key]?.enabled).map(([key,icon])=>{const item=APARTMENT_SETTINGS.facilities[key];return `<div class="amenity"><span class="amenity-icon" aria-hidden="true">${icon}</span><div><strong>${item.label}</strong><small>${item.detail}</small></div></div>`}).join("");
+document.getElementById("amenities").innerHTML=facilityItems.filter(([key])=>APARTMENT_SETTINGS.facilities[key]?.enabled).map(([key,icon])=>{const item=APARTMENT_SETTINGS.facilities[key];return `<div class="amenity"><span class="amenity-icon" aria-hidden="true">${icon}</span><div><strong>${key==="rooms"?(item.count+" "+item.label):item.label}</strong><small>${item.detail}</small></div></div>`}).join("");
 const coffee=APARTMENT_SETTINGS.facilities.coffeeBar;
 if(!coffee?.enabled){document.getElementById("coffee").hidden=true;}else{document.getElementById("coffeeTitle").innerHTML=coffee.title+"<br>"+coffee.subtitle;document.getElementById("coffeeDescription").textContent=coffee.description;}
 const bookViewing=document.getElementById("bookViewingBtn");const viewingUrl="https://wa.me/"+WA+"?text="+encodeURIComponent("Hello "+APARTMENT_SETTINGS.name+". I would like to book a viewing. Please let me know the available times.");bookViewing.href=viewingUrl;
@@ -296,7 +338,7 @@ menuToggle.addEventListener('click',()=>setSidebar(true));sidebarClose.addEventL
 document.querySelectorAll('.sidebar-links a').forEach(link=>link.addEventListener('click',()=>setSidebar(false)));
 document.getElementById('sidebarEnquiry').addEventListener('submit',e=>{e.preventDefault();const d=new FormData(e.target);const msg='Hello MUNIS APARTMENT. Full name: '+d.get('name')+'; Phone number: '+d.get('phone')+'; Apartment: '+d.get('apartment')+'; Message: '+d.get('message');window.open('https://wa.me/'+WA+'?text='+encodeURIComponent(msg),'_blank','noopener')});
 document.addEventListener('keydown',e=>{if(e.key==='Escape')setSidebar(false)});
-document.getElementById('propertySearch').addEventListener('submit',e=>{e.preventDefault();const f=document.getElementById('searchType').value;document.querySelectorAll('.card').forEach(c=>c.hidden=!(f==='all'||c.dataset.type===f));document.querySelectorAll('[data-filter]').forEach(x=>x.classList.toggle('active',x.dataset.filter===f));document.getElementById('gallery').scrollIntoView({behavior:'smooth'});});
+// No search bar: all visible calls to action lead to a working destination.
 
 document.getElementById('form').addEventListener('submit',e=>{e.preventDefault();const d=new FormData(e.target);const msg='Hello MUNIS APARTMENT. Name: '+d.get('name')+'; Phone: '+d.get('phone')+'; Apartment: '+d.get('home')+'; Message: '+d.get('message');window.open('https://wa.me/'+WA+'?text='+encodeURIComponent(msg),'_blank','noopener')});
 </script></body></html>
