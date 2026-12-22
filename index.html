@@ -4,11 +4,11 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="theme-color" content="#153b35">
-  <meta name="description" content="MUNIS APARTMENT is one apartment with 10 bedrooms in Mikocheni, Dar es Salaam, with a cafeteria and resident parking.">
+  <meta name="description" content="MUNIS APARTMENT is one apartment with 10 bedrooms in Mikocheni, Dar es Salaam, with resident parking.">
   <meta property="og:type" content="website">
   <meta property="og:site_name" content="MUNIS APARTMENT">
   <meta property="og:title" content="MUNIS APARTMENT | A better place to call home">
-  <meta property="og:description" content="One apartment with 10 bedrooms in Mikocheni, Dar es Salaam. Explore the cafeteria and resident parking.">
+  <meta property="og:description" content="One apartment with 10 bedrooms in Mikocheni, Dar es Salaam, with resident parking.">
   <meta property="og:image" content="https://images.unsplash.com/photo-1600607687939-ce8a6c25118c?auto=format&fit=crop&w=1200&h=630&q=85">
   <meta name="twitter:card" content="summary_large_image">
   <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -40,7 +40,7 @@
   <nav class="nav container" aria-label="Main navigation">
     <a class="brand" href="#top" aria-label="MUNIS APARTMENT home"><span class="brand-mark">M</span><span>MUNIS APARTMENT</span></a>
     <div class="nav-links" id="navLinks">
-      <a href="#about">About</a><a href="#rooms">Apartment</a><a href="#cafeteria">Cafeteria</a><a href="#parking">Parking Area</a><a href="#gallery">Gallery</a><a href="#location">Location</a><a href="#faq">FAQs</a>
+      <a href="#about">About</a><a href="#rooms">Apartment</a><a href="#parking">Parking</a><a href="#gallery">Gallery</a><a href="#location">Location</a><a href="#faq">FAQs</a>
     </div>
     <div class="nav-actions"><a class="button button-dark" href="#contact">Arrange a viewing <span aria-hidden="true">↗</span></a></div>
     <button class="menu-toggle" id="menuToggle" type="button" aria-label="Open navigation" aria-expanded="false" aria-controls="navLinks">☰</button>
@@ -85,17 +85,12 @@
       <div class="rooms-grid" id="roomsGrid" aria-live="polite"></div>
     </div>
   </section>
-  <section class="section" id="cafeteria">
-    <div class="container">
-      <div class="section-heading"><p class="eyebrow">A place to refresh</p><h2>Cafeteria</h2><p>Enjoy coffee and other drinks at the MUNIS APARTMENT cafeteria.</p></div>
-      <div class="facility-panel"><span class="feature-icon" aria-hidden="true">☕</span><div><h3>Coffee and other drinks</h3><p>The cafeteria is a place for residents and visitors to enjoy coffee and other drinks.</p></div></div>
-    </div>
-  </section>
   <section class="section rooms-section" id="parking">
-    <div class="container">
-      <div class="section-heading"><p class="eyebrow">For residents</p><h2>Parking Area</h2><p>A parking area is available for residents. Please contact management to confirm arrangements and space availability.</p></div>
-      <div class="facility-panel"><span class="feature-icon" aria-hidden="true">▣</span><div><h3>Resident parking</h3><p>Parking is one of the facilities at MUNIS APARTMENT. Contact the team for current parking information.</p></div></div>
-    </div>
+    <div class="container"><div class="parking-layout">
+      <div class="parking-copy"><p class="eyebrow">For residents</p><h2>Parking Area</h2><p>A parking area is available for residents. Please contact management to confirm arrangements and space availability.</p>
+        <div class="parking-note"><span class="feature-icon" aria-hidden="true">▣</span><div><h3>Resident parking</h3><p>Parking is one of the facilities at MUNIS APARTMENT. Contact the team for current parking information.</p></div></div>
+      </div><figure class="parking-photo"><img src="https://images.unsplash.com/photo-1616363088386-31c4a8414858?auto=format&fit=crop&w=1400&q=85" alt="Sample photo of cars parked neatly in an indoor parking area" loading="lazy" decoding="async"><figcaption>Sample photo</figcaption></figure>
+    </div></div>
   </section>
   <section class="section" id="gallery">
     <div class="container">
@@ -137,7 +132,7 @@
         <div class="form-grid">
           <div class="field"><label for="visitorName">Your name</label><input id="visitorName" name="name" autocomplete="name" required maxlength="80" placeholder="Full name"></div>
           <div class="field"><label for="visitorPhone">Phone number</label><input id="visitorPhone" name="phone" type="tel" autocomplete="tel" required maxlength="30" placeholder="+255..."></div>
-          <div class="field full"><label for="roomChoice">Enquiry type</label><select id="roomChoice" name="room"><option value="General enquiry">General enquiry</option><option value="Apartment viewing">Apartment viewing</option><option value="Cafeteria">Cafeteria</option><option value="Parking area">Parking area</option></select></div>
+          <div class="field full"><label for="roomChoice">Enquiry type</label><select id="roomChoice" name="room"><option value="General enquiry">General enquiry</option><option value="Apartment viewing">Apartment viewing</option><option value="Parking area">Parking area</option></select></div>
           <div class="field full"><label for="visitorMessage">Your message</label><textarea id="visitorMessage" name="message" maxlength="1000" placeholder="Tell us about your preferred room or viewing time"></textarea></div>
         </div>
         <button class="button button-dark" type="submit">Continue to WhatsApp <span aria-hidden="true">↗</span></button>
@@ -148,11 +143,12 @@
 </main>
 <footer class="site-footer"><div class="container"><div class="footer-grid">
   <div><a class="brand footer-brand" href="#top"><span class="brand-mark">M</span><span>MUNIS APARTMENT</span></a><p>One apartment with 10 bedrooms in Mikocheni, Dar es Salaam. Speak to our team to learn more or arrange a viewing.</p></div>
-  <div><h4>Explore</h4><div class="footer-links"><a href="#about">About us</a><a href="#rooms">The apartment</a><a href="#cafeteria">Cafeteria</a><a href="#parking">Parking Area</a><a href="#gallery">Gallery</a><a href="#location">Location</a></div></div>
+  <div><h4>Explore</h4><div class="footer-links"><a href="#about">About us</a><a href="#rooms">The apartment</a><a href="#parking">Parking</a><a href="#gallery">Gallery</a><a href="#location">Location</a></div></div>
   <div><h4>Contact</h4><div class="footer-links"><a href="tel:+255752740781">+255 752 740 781</a><a href="https://wa.me/255752740781" target="_blank" rel="noopener noreferrer">WhatsApp us ↗</a><span>Mikocheni, Dar es Salaam</span></div></div>
 </div><div class="footer-bottom"><span>© <span id="year"></span> MUNIS APARTMENT. All rights reserved.</span><a href="#top">Back to top ↑</a></div></div></footer>
 <a class="floating-wa" href="https://wa.me/255752740781" target="_blank" rel="noopener noreferrer" aria-label="Chat with MUNIS APARTMENT on WhatsApp">◉</a>
 <div class="mobile-cta"><a class="button button-dark" href="tel:+255752740781">Call us</a><a class="button" href="#contact">Enquire now</a></div>
+<div class="room-gallery-modal" id="roomGalleryModal" aria-hidden="true"><div class="room-gallery-dialog" role="dialog" aria-modal="true" aria-labelledby="roomGalleryTitle"><div class="room-gallery-head"><h3 id="roomGalleryTitle">Room gallery</h3><button class="room-gallery-close" id="roomGalleryClose" type="button" aria-label="Close gallery">×</button></div><div class="room-gallery-stage" id="roomGalleryStage"><img id="roomGalleryImage" alt=""><div class="room-gallery-caption" id="roomGalleryCaption">Sample photo</div></div><div class="room-gallery-controls"><button id="roomGalleryPrev" type="button">← Previous</button><span class="room-gallery-count" id="roomGalleryCount">1 / 4</span><button id="roomGalleryNext" type="button">Next →</button></div></div></div>
 <script>
   "use strict";
   const PROPERTY = {
@@ -178,6 +174,19 @@
   apartmentLink.target = "_blank"; apartmentLink.rel = "noopener noreferrer";
   apartmentBody.append(apartmentDescription, apartmentLink);
   apartmentCard.append(apartmentImageWrap, apartmentBody); roomsGrid.append(apartmentCard);
+const sampleRooms=[
+{name:"Studio",cover:"https://images.unsplash.com/photo-1616486338812-3dadae4b4ace?auto=format&fit=crop&w=900&q=80",photos:[["Sleeping area","https://images.unsplash.com/photo-1616486338812-3dadae4b4ace?auto=format&fit=crop&w=1400&q=85"],["Sitting area","https://images.unsplash.com/photo-1600607687939-ce8a6c25118c?auto=format&fit=crop&w=1400&q=85"],["Kitchen","https://images.unsplash.com/photo-1556911220-bff31c812dba?auto=format&fit=crop&w=1400&q=85"],["Bathroom","https://images.unsplash.com/photo-1620626011761-996317b8d101?auto=format&fit=crop&w=1400&q=85"]]},
+{name:"1 Bedroom",cover:"https://images.unsplash.com/photo-1618221195710-dd6b41faaea6?auto=format&fit=crop&w=900&q=80",photos:[["Sleeping area","https://images.unsplash.com/photo-1618221195710-dd6b41faaea6?auto=format&fit=crop&w=1400&q=85"],["Sitting area","https://images.unsplash.com/photo-1600210492486-724fe5c67fb0?auto=format&fit=crop&w=1400&q=85"],["Kitchen","https://images.unsplash.com/photo-1600607687920-4e2a09cf159d?auto=format&fit=crop&w=1400&q=85"],["Bathroom","https://images.unsplash.com/photo-1584622650111-993a426fbf0a?auto=format&fit=crop&w=1400&q=85"]]},
+{name:"2 Bedroom",cover:"https://images.unsplash.com/photo-1600607687644-c7171b42498f?auto=format&fit=crop&w=900&q=80",photos:[["Sleeping area","https://images.unsplash.com/photo-1600607687644-c7171b42498f?auto=format&fit=crop&w=1400&q=85"],["Sitting area","https://images.unsplash.com/photo-1600566753190-17f0baa2a6c3?auto=format&fit=crop&w=1400&q=85"],["Kitchen","https://images.unsplash.com/photo-1782290546855-03a5def1d265?auto=format&fit=crop&w=1400&q=85"],["Bathroom","https://images.unsplash.com/photo-1584622650111-993a426fbf0a?auto=format&fit=crop&w=1400&q=85&sat=-25"]]}];
+const galleryModal=document.getElementById("roomGalleryModal"),galleryImage=document.getElementById("roomGalleryImage"),galleryTitle=document.getElementById("roomGalleryTitle"),galleryCaption=document.getElementById("roomGalleryCaption"),galleryCount=document.getElementById("roomGalleryCount");let activeRoom=null,activePhoto=0,touchStartX=0;
+function showRoomPhoto(){const p=activeRoom.photos[activePhoto];galleryImage.src=p[1];galleryImage.alt=p[0]+" · Sample photo for "+activeRoom.name;galleryCaption.textContent=p[0]+" · Sample photo";galleryCount.textContent=(activePhoto+1)+" / "+activeRoom.photos.length}
+function openRoomGallery(room){activeRoom=room;activePhoto=0;galleryTitle.textContent=room.name+" · Sample gallery";showRoomPhoto();galleryModal.classList.add("is-open");galleryModal.setAttribute("aria-hidden","false");document.body.style.overflow="hidden";document.getElementById("roomGalleryClose").focus()}
+function closeRoomGallery(){galleryModal.classList.remove("is-open");galleryModal.setAttribute("aria-hidden","true");document.body.style.overflow="";activeRoom=null}
+function moveRoomPhoto(step){if(!activeRoom)return;activePhoto=(activePhoto+step+activeRoom.photos.length)%activeRoom.photos.length;showRoomPhoto()}
+sampleRooms.forEach(room=>{const card=make("article","room-card room-sample-card"),wrap=make("div","room-image"),img=make("img"),tag=make("span","sample-tag","Sample photo"),body=make("div","room-body");img.src=room.cover;img.alt=room.name+" interior · Sample photo";img.loading="lazy";img.decoding="async";wrap.append(img,tag);wrap.addEventListener("click",()=>openRoomGallery(room));body.append(make("h3","",room.name),make("p","room-size","Illustrative room inspiration"),make("p","room-description","Explore sample sleeping, sitting, kitchen and bathroom images."));const view=make("button","button button-dark","View room");view.type="button";view.addEventListener("click",()=>openRoomGallery(room));body.append(view);card.append(wrap,body);roomsGrid.append(card)});
+document.getElementById("roomGalleryClose").addEventListener("click",closeRoomGallery);document.getElementById("roomGalleryPrev").addEventListener("click",()=>moveRoomPhoto(-1));document.getElementById("roomGalleryNext").addEventListener("click",()=>moveRoomPhoto(1));galleryModal.addEventListener("click",e=>{if(e.target===galleryModal)closeRoomGallery()});
+document.addEventListener("keydown",e=>{if(!galleryModal.classList.contains("is-open"))return;if(e.key==="Escape")closeRoomGallery();if(e.key==="ArrowLeft")moveRoomPhoto(-1);if(e.key==="ArrowRight")moveRoomPhoto(1)});
+const galleryStage=document.getElementById("roomGalleryStage");galleryStage.addEventListener("touchstart",e=>{touchStartX=e.changedTouches[0].screenX},{passive:true});galleryStage.addEventListener("touchend",e=>{const d=e.changedTouches[0].screenX-touchStartX;if(Math.abs(d)>45)moveRoomPhoto(d<0?1:-1)},{passive:true});
   document.getElementById("year").textContent = String(new Date().getFullYear());
   const menuToggle = document.getElementById("menuToggle");
   const navLinks = document.getElementById("navLinks");
