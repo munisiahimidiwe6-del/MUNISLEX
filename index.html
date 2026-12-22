@@ -335,7 +335,7 @@
   const translations = {
     "Main navigation":"Urambazaji mkuu","About":"Kuhusu","Rooms":"Vyumba","Gallery":"Picha","Location":"Mahali","FAQs":"Maswali",
     "Book a viewing":"Panga ziara","A place to feel at home · Mikocheni":"Mahali pa kujisikia nyumbani · Mikocheni",
-    "Make room for ":"Jipatie nafasi ya ","better living.":"maisha bora.","Discover comfortable apartment living in Mikocheni, Dar es Salaam. Find a space that fits your lifestyle, with the convenience you need close by.":"Furahia makazi ya starehe Mikocheni, Dar es Salaam. Pata chumba kinachoendana na mtindo wako wa maisha, karibu na huduma muhimu.",
+    "Make room for":"Jipatie nafasi ya ","better living.":"maisha bora.","Discover comfortable apartment living in Mikocheni, Dar es Salaam. Find a space that fits your lifestyle, with the convenience you need close by.":"Furahia makazi ya starehe Mikocheni, Dar es Salaam. Pata chumba kinachoendana na mtindo wako wa maisha, karibu na huduma muhimu.",
     "Explore our rooms":"Angalia vyumba vyetu","Talk to our team":"Wasiliana nasi","Enquiries and viewing arrangements are welcome":"Karibu kwa maulizo na kupanga muda wa kutembelea",
     "Feel at home":"Jisikie nyumbani","Apartment highlights":"Vivutio vya makazi","Comfortable rooms":"Vyumba vya starehe","Relax in a welcoming space":"Pumzika katika mazingira mazuri",
     "Free Wi-Fi":"Wi-Fi ya bure","Stay connected with ease":"Endelea kuwasiliana kwa urahisi","Parking":"Maegesho","Convenient resident parking":"Maegesho rahisi kwa wakazi",
@@ -357,7 +357,7 @@
     "Call our team":"Piga simu kwa timu yetu","Chat with MUNIS APARTMENT":"Zungumza na MUNIS APARTMENT","Visit us":"Tutembelee","Send an enquiry":"Tuma maulizo","Complete the details below and continue to WhatsApp to send your message.":"Jaza taarifa hapa chini kisha endelea WhatsApp kutuma ujumbe wako.",
     "Your name":"Jina lako","Full name":"Jina kamili","Phone number":"Namba ya simu","Room of interest":"Chumba unachokipenda","Not sure yet":"Bado sijafanya uamuzi","Your message":"Ujumbe wako","Tell us about your preferred room or viewing time":"Tuambie chumba unachopendelea au muda wa ziara",
     "Continue to WhatsApp":"Endelea WhatsApp","Your information is not stored on this website. WhatsApp will open so you can review and send the enquiry yourself.":"Taarifa zako hazihifadhiwi kwenye tovuti hii. WhatsApp itafunguka ili upitie na kutuma maulizo yako mwenyewe.",
-    "Explore":"Tembelea","About us":"Kuhusu sisi","Room options":"Aina za vyumba","Contact":"Mawasiliano","WhatsApp us":"Wasiliana nasi WhatsApp","All rights reserved.":"Haki zote zimehifadhiwa.","Back to top":"Rudi juu","Room photos":"Picha za chumba","Close gallery":"Funga picha","Previous":"Iliyotangulia","Next":"Inayofuata","Call us":"Tupigie","Enquire now":"Tuma maulizo",
+    "Explore":"Tembelea","About us":"Kuhusu sisi","Room options":"Aina za vyumba","Contact":"Mawasiliano","WhatsApp us":"Wasiliana nasi WhatsApp","All rights reserved.":"Haki zote zimehifadhiwa.","Back to top":"Rudi juu","Room photos":"Picha za chumba","Studio photos":"Picha za Studio","1 Bedroom photos":"Picha za chumba kimoja","2 Bedroom photos":"Picha za vyumba viwili","Close gallery":"Funga picha","Previous":"Iliyotangulia","Next":"Inayofuata","Call us":"Tupigie","Enquire now":"Tuma maulizo",
     "Available":"Kinapatikana","View more photos":"Tazama picha zaidi","Enquire about this room ↗":"Ulizia chumba hiki ↗","Ask about future availability":"Ulizia upatikanaji wa baadaye",
     "Sleeping area · Sample photo":"Sehemu ya kulala · Picha ya mfano","Sitting area · Sample photo":"Sehemu ya kukaa · Picha ya mfano","Kitchen · Sample photo":"Jikoni · Picha ya mfano","Bathroom · Sample photo":"Bafuni · Picha ya mfano"
   };
@@ -388,7 +388,7 @@
       if (language === "sw" && translations[label]) { el.dataset.englishAriaLabel ||= label; el.setAttribute("aria-label", translations[label]); }
       else if (language === "en" && el.dataset.englishAriaLabel) el.setAttribute("aria-label", el.dataset.englishAriaLabel);
     });
-    document.querySelectorAll(".language-toggle,[data-lang-toggle]").forEach(button => { button.textContent = language === "en" ? "Kiswahili" : "English"; });
+    document.querySelectorAll(".language-toggle,[data-lang-toggle]").forEach(button => { const label = language === "en" ? "Kiswahili" : "English"; if (button.textContent !== label) button.textContent = label; });
     document.documentElement.lang = language === "sw" ? "sw" : "en";
   }
   function setLanguage(next) {
