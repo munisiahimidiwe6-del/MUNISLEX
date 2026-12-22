@@ -162,14 +162,14 @@
     const imageWrap = make("div", "room-image");
     const image = make("img"); image.src = room.image; image.alt = room.type + " apartment"; image.loading = "lazy"; image.decoding = "async";
     const status = make("span", "status" + (room.status === "Taken" ? " taken" : ""), room.status);
-    imageWrap.append(image, status);
+    imageWrap.append(image); if (room.status) imageWrap.append(status);
     const body = make("div", "room-body");
     body.append(make("h3", "", room.type));
     const price = make("div", "room-price", "TSh " + room.price); price.append(make("small", "", "/ month"));
     const link = make("a", "button button-dark", room.status === "Available" ? "Enquire about this room ↗" : "Ask about future availability");
     link.href = "https://wa.me/" + PROPERTY.phone + "?text=" + encodeURIComponent("Hello " + PROPERTY.name + ". I would like to enquire about the " + room.type + " room.");
     link.target = "_blank"; link.rel = "noopener noreferrer";
-    if (room.status !== "Available") { link.setAttribute("aria-disabled", "true"); link.classList.remove("button-dark"); link.classList.add("button-outline"); link.textContent = "Currently listed as taken"; }
+    if (room.status !== "Available") { link.setAttribute("aria-disabled", "true"); link.classList.remove("button-dark"); link.classList.add("button-outline"); link.textContent = "Ask about future availability"; }
     body.append(price, link); card.append(imageWrap, body); roomsGrid.append(card);
   });
   document.getElementById("year").textContent = String(new Date().getFullYear());
