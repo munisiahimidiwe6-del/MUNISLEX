@@ -166,10 +166,15 @@
     const body = make("div", "room-body");
     body.append(make("h3", "", room.type));
     const price = make("div", "room-price", "TSh " + room.price); price.append(make("small", "", "/ month"));
-    const link = make("a", "button button-dark", room.status === "Available" ? "Enquire about this room ↗" : "Ask about future availability");
-    link.href = "https://wa.me/" + PROPERTY.phone + "?text=" + encodeURIComponent("Hello " + PROPERTY.name + ". I would like to enquire about the " + room.type + " room.");
-    link.target = "_blank"; link.rel = "noopener noreferrer";
-    if (room.status !== "Available") { link.setAttribute("aria-disabled", "true"); link.classList.remove("button-dark"); link.classList.add("button-outline"); link.textContent = "Ask about future availability"; }
+    const link = make("a", "button button-dark", room.type === "2 Bedroom" || room.status === "Available" ? "Enquire about this room ↗" : "Ask about future availability");
+    if (room.type === "2 Bedroom") {
+      link.href = "#contact";
+      link.addEventListener("click", () => { document.getElementById("roomChoice").value = "2 Bedroom"; });
+    } else {
+      link.href = "https://wa.me/" + PROPERTY.phone + "?text=" + encodeURIComponent("Hello " + PROPERTY.name + ". I would like to enquire about the " + room.type + " room.");
+      link.target = "_blank"; link.rel = "noopener noreferrer";
+      if (room.status !== "Available") { link.setAttribute("aria-disabled", "true"); link.classList.remove("button-dark"); link.classList.add("button-outline"); link.textContent = "Ask about future availability"; }
+    }
     body.append(price, link); card.append(imageWrap, body); roomsGrid.append(card);
   });
   document.getElementById("year").textContent = String(new Date().getFullYear());
